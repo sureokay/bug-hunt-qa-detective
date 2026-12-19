@@ -11,13 +11,15 @@
   const levelList = document.getElementById("level-list");
   const feedback = document.getElementById("game-feedback");
   const STORAGE_KEY = "bug-hunt-progress-v1";
-  const SEVERITY_POINTS = { Critical: 200, Major: 150, Minor: 100 };
+  const SEVERITY_POINTS = { Critical: 200, Major: 150, Minor: 100, Trivial: 50 };
+  const REPORT_COMPLETION_BONUS = 25;
   const levels = Array.isArray(window.GAME_LEVELS) ? window.GAME_LEVELS : [];
 
   let storageIssue = "";
   let savedProgress = readProgress();
   let currentLevel = null;
   let foundBugs = new Set();
+  let pendingReport = null;
   let score = 0;
   let penalties = 0;
   let flagMode = false;
@@ -106,10 +108,12 @@
   function startLevel(level) {
     currentLevel = level;
     foundBugs = new Set();
+    pendingReport = null;
     score = 0;
     penalties = 0;
     flagMode = false;
 
+    resetReportPanel();
     document.getElementById("game-case-number").textContent = `CASE ${String(levels.indexOf(level) + 1).padStart(2, "0")}`;
     document.getElementById("game-title").textContent = level.title;
     document.getElementById("game-description").textContent = level.description;
@@ -188,6 +192,11 @@
   }
 
   function handleFlag(target) {
+    if (pendingReport) {
+      setFeedback("Submit or skip the open bug report before flagging another element.", "");
+      return;
+    }
+
     const bug = bugForTarget(target);
     if (bug && foundBugs.has(bug.id)) {
       setFeedback("You already recorded this bug. Keep looking for another one.", "");
@@ -202,15 +211,88 @@
     }
 
     foundBugs.add(bug.id);
-    score += SEVERITY_POINTS[bug.severity] || 100;
+    pendingReport = { bug, target };
     target.classList.add("bug-highlight");
     target.setAttribute("aria-describedby", "game-feedback");
     updateHud();
     renderFoundBugs();
-    setFeedback(`${bug.title} · ${bug.severity} · ${bug.explanation}`, "correct");
+    showReportPanel();
+    setFeedback(`${bug.title} identified. Write a report to score this finding.`, "correct");
+  }
+
+  function resetReportPanel() {
+    const form = document.getElementById("report-form");
+    form.reset();
+    form.hidden = true;
+    document.getElementById("report-result").hidden = true;
+    document.getElementById("bug-report-panel").hidden = true;
+  }
+
+  function showReportPanel() {
+    resetReportPanel();
+    document.getElementById("bug-report-panel").hidden = false;
+    document.getElementById("report-form").hidden = false;
+    document.getElementById("report-title").focus();
+  }
+
+  function showReportResult(message, bug) {
+    document.getElementById("report-form").hidden = true;
+    document.getElementById("report-score").textContent = message;
+    document.getElementById("answer-severity").textContent = bug.severity;
+    document.getElementById("answer-category").textContent = bug.category;
+    document.getElementById("answer-explanation").textContent = bug.explanation;
+    document.getElementById("report-result").hidden = false;
+    document.getElementById("continue-investigation").focus();
+  }
+
+  function submitReport(event) {
+    event.preventDefault();
+    if (!pendingReport) return;
+
+    const titleInput = document.getElementById("report-title");
+    const stepsInput = document.getElementById("report-steps");
+    const title = titleInput.value.slice(0, 80).trim();
+    const steps = stepsInput.value.slice(0, 300).trim();
+    titleInput.value = title;
+    stepsInput.value = steps;
+
+    const bug = pendingReport.bug;
+    const severityMatch = document.getElementById("report-severity").value === bug.severity;
+    const categoryMatch = document.getElementById("report-category").value === bug.category;
+    const matchCount = Number(severityMatch) + Number(categoryMatch);
+    const basePoints = SEVERITY_POINTS[bug.severity] || 100;
+    const reportPoints = matchCount === 2 ? basePoints : matchCount === 1 ? Math.floor(basePoints / 2) : 0;
+    const hasCompleteDescription = title.length > 0 && steps.length > 0;
+    const bonus = hasCompleteDescription ? REPORT_COMPLETION_BONUS : 0;
+    score += reportPoints + bonus;
+    updateHud();
+
+    let resultMessage = `Report score: ${reportPoints} points (${matchCount} of 2 fields correct).`;
+    if (bonus) resultMessage += ` Complete report bonus: +${bonus}.`;
+    showReportResult(resultMessage, bug);
+    setFeedback("Report scored. Review the correct answer, then continue the investigation.", "correct");
+  }
+
+  function skipReport() {
+    if (!pendingReport) return;
+    const bug = pendingReport.bug;
+    const skipPoints = Math.floor((SEVERITY_POINTS[bug.severity] || 100) * 0.25);
+    score += skipPoints;
+    updateHud();
+    showReportResult(`Report skipped. You earned ${skipPoints} points; a completed report can score more.`, bug);
+    setFeedback("Report skipped. Review the correct answer, then continue the investigation.", "");
+  }
+
+  function continueInvestigation() {
+    if (!pendingReport) return;
+    pendingReport = null;
+    document.getElementById("bug-report-panel").hidden = true;
     if (foundBugs.size === currentLevel.bugs.length) {
-      window.setTimeout(completeLevel, 700);
+      completeLevel();
+      return;
     }
+    setFeedback("Report filed. Continue testing the mock app.", "");
+    document.getElementById("mode-toggle").focus();
   }
 
   function handleMockAction(action, target) {
@@ -301,7 +383,7 @@
     saveProgress();
     renderLevels();
 
-    const maxScore = currentLevel.bugs.reduce((total, bug) => total + (SEVERITY_POINTS[bug.severity] || 100), 0);
+    const maxScore = currentLevel.bugs.reduce((total, bug) => total + (SEVERITY_POINTS[bug.severity] || 100) + REPORT_COMPLETION_BONUS, 0);
     const ratio = maxScore === 0 ? 0 : score / maxScore;
     const stars = ratio >= 0.85 ? 3 : ratio >= 0.55 ? 2 : 1;
     document.getElementById("complete-description").textContent = stars === 3
@@ -358,6 +440,9 @@
   document.getElementById("restart-level").addEventListener("click", () => {
     if (currentLevel) startLevel(currentLevel);
   });
+  document.getElementById("report-form").addEventListener("submit", submitReport);
+  document.getElementById("skip-report").addEventListener("click", skipReport);
+  document.getElementById("continue-investigation").addEventListener("click", continueInvestigation);
 
   if (levels.length === 0) {
     document.getElementById("start-button").disabled = true;

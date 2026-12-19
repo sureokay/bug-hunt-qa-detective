@@ -49,7 +49,7 @@ window.GAME_LEVELS = [
         id: "button-typo",
         target: "#login-submit",
         title: "Typo on sign-in button",
-        category: "Content",
+        category: "UI",
         severity: "Minor",
         explanation: "The button says “Sing in” instead of “Sign in.” A small copy error can undermine trust and make the interface feel unfinished."
       },
@@ -65,7 +65,7 @@ window.GAME_LEVELS = [
         id: "missing-error",
         target: "#login-feedback",
         title: "No error message on failed sign-in",
-        category: "Behavior",
+        category: "Validation",
         severity: "Major",
         explanation: "Submitting empty or invalid credentials leaves the response area blank. The user needs a clear, accessible error message."
       },
@@ -137,7 +137,7 @@ window.GAME_LEVELS = [
         id: "wrong-total",
         target: "#cart-total",
         title: "Cart total does not add up",
-        category: "Calculation",
+        category: "Functional",
         severity: "Major",
         explanation: "Two notebooks at $24.00 total $48.00 before shipping, but the displayed total is $42.00. The summary is inconsistent with the item price and subtotal."
       },
@@ -145,7 +145,7 @@ window.GAME_LEVELS = [
         id: "negative-quantity",
         target: "#cart-quantity",
         title: "Quantity can go below zero",
-        category: "Behavior",
+        category: "Validation",
         severity: "Major",
         explanation: "The decrement control allows the quantity to become negative. Quantity should have a lower bound (usually one, or remove the item at zero)."
       },
@@ -153,7 +153,7 @@ window.GAME_LEVELS = [
         id: "discount",
         target: "#apply-discount",
         title: "Promo code has no effect",
-        category: "Behavior",
+        category: "Functional",
         severity: "Major",
         explanation: "A valid SAVE10 code shows as applied, but no discount is reflected in the subtotal or total."
       },
@@ -161,7 +161,7 @@ window.GAME_LEVELS = [
         id: "remove-item",
         target: "#remove-item",
         title: "Remove action does nothing",
-        category: "Behavior",
+        category: "Functional",
         severity: "Major",
         explanation: "Selecting Remove leaves the item in the cart. The action should remove it and recalculate the order summary."
       },
@@ -169,7 +169,7 @@ window.GAME_LEVELS = [
         id: "shipping-typo",
         target: "#shipping-label",
         title: "Typo in shipping message",
-        category: "Content",
+        category: "UI",
         severity: "Minor",
         explanation: "“Shiping” is missing a p. The message should read “Shipping calculated at checkout.”"
       }

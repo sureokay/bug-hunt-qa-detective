@@ -145,6 +145,30 @@ h1 em { color: var(--orange-light); font-weight: 400; }
 .feedback p { margin: 0; color: #bec8d7; font-size: 9px; line-height: 1.55; }
 .feedback.is-correct { border-color: #78e1be66; }
 .feedback.is-wrong { border-color: #ff744d88; }
+.bug-report-panel { margin-top: 12px; padding: 12px; border: 1px solid #53627a; background: #1b2942; }
+.bug-report-panel > .eyebrow { margin: 0 0 5px; font-size: 7px; }
+.bug-report-panel h3 { margin: 0 0 11px; font: 17px Georgia,serif; }
+.report-guidance { margin: -4px 0 11px; color: #aab8ca; font-size: 8px; line-height: 1.5; }
+.report-field { min-width: 0; margin-bottom: 10px; display: block; }
+.report-field > span { margin-bottom: 5px; display: flex; justify-content: space-between; color: #d3dce8; font-size: 9px; font-weight: 700; }
+.report-field > span small { color: #8998ae; font-size: 6px; letter-spacing: 1px; }
+.report-field input, .report-field select, .report-field textarea { width: 100%; padding: 8px; border: 1px solid #42526b; border-radius: 2px; background: #111c30; color: #edf2fb; font-size: 9px; }
+.report-field select { min-height: 32px; padding-right: 3px; }
+.report-field textarea { min-height: 57px; resize: vertical; line-height: 1.5; }
+.report-field input::placeholder, .report-field textarea::placeholder { color: #75849a; }
+.report-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.report-actions { display: flex; align-items: center; gap: 12px; }
+.report-actions .button-primary { padding: 9px 10px; font-size: 9px; }
+.report-actions .button-quiet { padding: 8px 0; }
+.report-result { margin-top: 10px; padding-top: 10px; border-top: 1px solid #3c4b64; }
+.report-score { margin: 0 0 9px; color: var(--mint); font-size: 9px; line-height: 1.5; }
+.report-result h4 { margin: 0 0 7px; color: #dce5ef; font: 13px Georgia,serif; }
+.answer-details { margin: 0 0 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.answer-details div { min-width: 0; }
+.answer-details dt { margin-bottom: 3px; color: #8493a9; font-size: 7px; text-transform: uppercase; }
+.answer-details dd { margin: 0; color: var(--yellow); font-size: 9px; font-weight: 700; overflow-wrap: anywhere; }
+.answer-explanation { margin: 0 0 8px; color: #b7c3d3; font-size: 9px; line-height: 1.55; }
+.report-result .button-quiet { padding: 7px 0; }
 .found-heading { margin: 17px 0 8px; display: flex; justify-content: space-between; color: #9aa8bc; font-size: 7px; }
 .found-heading span:last-child { color: #77869e; }
 .found-list { min-height: 10px; margin: 0 0 14px; padding: 0; list-style: none; }

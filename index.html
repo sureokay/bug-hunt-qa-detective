@@ -99,6 +99,59 @@
             <span class="feedback-icon" aria-hidden="true">✦</span>
             <p>Case loaded. Take a closer look at the app.</p>
           </div>
+          <section class="bug-report-panel" id="bug-report-panel" aria-labelledby="report-panel-title" hidden>
+            <p class="eyebrow">BUG IDENTIFIED</p>
+            <h3 id="report-panel-title">Write bug report</h3>
+            <p class="report-guidance">Match both fields for full points, one for half. A title and reproduction steps add a 25-point bonus.</p>
+            <form id="report-form">
+              <label class="report-field" for="report-title">
+                <span>Title <small>OPTIONAL</small></span>
+                <input id="report-title" name="title" type="text" maxlength="80" autocomplete="off" placeholder="Summarize the issue">
+              </label>
+              <div class="report-field-row">
+                <label class="report-field" for="report-severity">
+                  <span>Severity</span>
+                  <select id="report-severity" name="severity" required>
+                    <option value="" selected disabled>Select severity</option>
+                    <option value="Critical">Critical</option>
+                    <option value="Major">Major</option>
+                    <option value="Minor">Minor</option>
+                    <option value="Trivial">Trivial</option>
+                  </select>
+                </label>
+                <label class="report-field" for="report-category">
+                  <span>Category</span>
+                  <select id="report-category" name="category" required>
+                    <option value="" selected disabled>Select category</option>
+                    <option value="UI">UI</option>
+                    <option value="Functional">Functional</option>
+                    <option value="Validation">Validation</option>
+                    <option value="Security">Security</option>
+                    <option value="Accessibility">Accessibility</option>
+                    <option value="Performance">Performance</option>
+                  </select>
+                </label>
+              </div>
+              <label class="report-field" for="report-steps">
+                <span>Steps to reproduce <small>OPTIONAL</small></span>
+                <textarea id="report-steps" name="steps" maxlength="300" rows="3" placeholder="What did you do to find this bug?"></textarea>
+              </label>
+              <div class="report-actions">
+                <button class="button button-primary button-small" type="submit">Submit report</button>
+                <button class="button button-quiet button-small" id="skip-report" type="button">Skip report</button>
+              </div>
+            </form>
+            <div class="report-result" id="report-result" role="status" aria-live="polite" hidden>
+              <p class="report-score" id="report-score"></p>
+              <h4>Correct answer</h4>
+              <dl class="answer-details">
+                <div><dt>Severity</dt><dd id="answer-severity"></dd></div>
+                <div><dt>Category</dt><dd id="answer-category"></dd></div>
+              </dl>
+              <p class="answer-explanation" id="answer-explanation"></p>
+              <button class="button button-quiet button-small" id="continue-investigation" type="button">Continue investigating →</button>
+            </div>
+          </section>
           <div class="found-heading"><span>CASE NOTES</span><span id="notes-count">0 / 0</span></div>
           <ul class="found-list" id="found-list" aria-label="Bugs found"></ul>
           <button class="button button-quiet button-small" id="restart-level" type="button">↻ Restart case</button>
