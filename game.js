@@ -4,8 +4,10 @@
   const screens = {
     start: document.getElementById("start-screen"),
     levels: document.getElementById("level-screen"),
+    howTo: document.getElementById("how-to-screen"),
     game: document.getElementById("game-screen"),
-    complete: document.getElementById("complete-screen")
+    complete: document.getElementById("complete-screen"),
+    final: document.getElementById("final-screen")
   };
   const mockApp = document.getElementById("mock-app");
   const levelList = document.getElementById("level-list");
@@ -17,10 +19,12 @@
   const HINTS_PER_LEVEL = 3;
   const TIME_BONUS_PER_SECOND = 2;
   const levels = Array.isArray(window.GAME_LEVELS) ? window.GAME_LEVELS : [];
+  const mockTimeouts = new Set();
 
   let storageIssue = "";
   let savedProgress = readProgress();
   let currentLevel = null;
+  let nextLevel = null;
   let foundBugs = new Set();
   let hintedBugs = new Set();
   let pendingReport = null;
@@ -38,19 +42,51 @@
   function readProgress() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { completed: [], bestScores: {} };
+      if (!raw) return emptyProgress();
       const stored = JSON.parse(raw);
       if (!stored || typeof stored !== "object" || Array.isArray(stored)) {
         throw new Error("Saved progress has an unexpected format.");
       }
+      const completed = Array.isArray(stored.completed)
+        ? stored.completed.filter((id) => typeof id === "string" && levels.some((level) => level.id === id))
+        : [];
+      const bestScores = {};
+      if (stored.bestScores && typeof stored.bestScores === "object" && !Array.isArray(stored.bestScores)) {
+        levels.forEach((level) => {
+          const value = Number(stored.bestScores[level.id]);
+          if (Number.isFinite(value) && value >= 0) bestScores[level.id] = value;
+        });
+      }
       return {
-        completed: Array.isArray(stored.completed) ? stored.completed.filter((id) => typeof id === "string") : [],
-        bestScores: stored.bestScores && typeof stored.bestScores === "object" ? stored.bestScores : {}
+        completed: [...new Set(completed)],
+        bestScores,
+        campaignResults: sanitizeCampaignResults(stored.campaignResults)
       };
     } catch {
       storageIssue = "Saved progress could not be read. You can still play, but progress may not persist.";
-      return { completed: [], bestScores: {} };
+      return emptyProgress();
     }
+  }
+
+  function emptyProgress() {
+    return { completed: [], bestScores: {}, campaignResults: {} };
+  }
+
+  function sanitizeCampaignResults(rawResults) {
+    const clean = {};
+    if (!rawResults || typeof rawResults !== "object" || Array.isArray(rawResults)) return clean;
+    levels.forEach((level) => {
+      const result = rawResults[level.id];
+      if (!result || typeof result !== "object" || Array.isArray(result)) return;
+      const scoreValue = Number(result.score);
+      const bugsFound = Number(result.bugsFound);
+      const wrongFlags = Number(result.wrongFlags);
+      if (!Number.isFinite(scoreValue) || scoreValue < 0
+        || !Number.isInteger(bugsFound) || bugsFound < 0 || bugsFound > level.bugs.length
+        || !Number.isInteger(wrongFlags) || wrongFlags < 0) return;
+      clean[level.id] = { score: scoreValue, bugsFound, wrongFlags };
+    });
+    return clean;
   }
 
   function showStorageIssue() {
@@ -72,6 +108,8 @@
     Object.keys(screens).forEach((key) => {
       screens[key].hidden = key !== name;
     });
+    const heading = screens[name].querySelector("h1");
+    if (heading) heading.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
 
@@ -125,7 +163,9 @@
   function startLevel(level) {
     stopTimer();
     clearHint();
+    clearMockTimeouts();
     currentLevel = level;
+    nextLevel = null;
     foundBugs = new Set();
     hintedBugs = new Set();
     pendingReport = null;
@@ -199,6 +239,20 @@
     }
   }
 
+  function clearMockTimeouts() {
+    mockTimeouts.forEach((timeout) => window.clearTimeout(timeout));
+    mockTimeouts.clear();
+  }
+
+  function scheduleMockUpdate(callback, delay) {
+    let timeout;
+    timeout = window.setTimeout(() => {
+      mockTimeouts.delete(timeout);
+      if (mockApp.isConnected) callback();
+    }, delay);
+    mockTimeouts.add(timeout);
+  }
+
   function startTimer() {
     if (!timedModeActive || remainingTime <= 0) return;
     timerInterval = window.setInterval(() => {
@@ -238,7 +292,7 @@
     } else if (candidates.length === 0) {
       hintTip.textContent = "You have found every bug in this case.";
     } else {
-      hintTip.textContent = "Three hints per case. Each briefly highlights a new bug area and costs 50 points.";
+      hintTip.textContent = "Three hints per case. Each briefly highlights a new bug area and costs up to 50 points.";
     }
   }
 
@@ -253,7 +307,8 @@
     clearHint();
     hintedBugs.add(bug.id);
     hintsRemaining -= 1;
-    score -= HINT_COST;
+    const pointsLost = Math.min(score, HINT_COST);
+    score -= pointsLost;
     const target = mockApp.querySelector(bug.target);
     target.classList.add("hint-highlight");
     target.scrollIntoView({ block: "center", behavior: "auto" });
@@ -261,7 +316,9 @@
     hintTimeout = window.setTimeout(clearHint, 1800);
     updateHud();
     updateHintAvailability();
-    setFeedback(`Hint used: −${HINT_COST} points. Inspect the highlighted area.`, "");
+    setFeedback(pointsLost
+      ? `Hint used: −${pointsLost} points. Inspect the highlighted area.`
+      : "Hint used. Your score is already at zero, so no points were deducted.", "");
   }
 
   function updateMode() {
@@ -311,7 +368,7 @@
     }
     if (!bug) {
       penalties += 1;
-      score -= 25;
+      score = Math.max(0, score - 25);
       updateHud();
       setFeedback("No defect found here. That’s a 25-point penalty—inspect another element.", "wrong");
       return;
@@ -444,6 +501,31 @@
         mockApp.querySelector("#page-previous").disabled = true;
         setFeedback("Previous page selected.", "");
         break;
+      case "apply-credit": {
+        const applied = (Number(mockApp.dataset.appliedCredit) || 0) + 10;
+        mockApp.dataset.appliedCredit = String(applied);
+        scheduleMockUpdate(() => {
+          mockApp.querySelector("#credit-applied").textContent = `Applied: $${applied.toFixed(2)}`;
+          mockApp.querySelector("#checkout-total").textContent = `$${Math.max(0, 48.7 - applied).toFixed(2)}`;
+          mockApp.querySelector("#payment-status").textContent = "Gift credit applied.";
+        }, 220);
+        setFeedback("Gift credit requested. Try rapid clicks and check whether it is applied more than once.", "");
+        break;
+      }
+      case "place-order":
+        mockApp.querySelector("#payment-status").textContent = "Demo order submitted. No payment was processed.";
+        setFeedback("Sandbox checkout only. Check that the summary and authorization amounts agree.", "");
+        break;
+      case "retry-all": {
+        const batch = (Number(mockApp.dataset.retryBatches) || 0) + 1;
+        mockApp.dataset.retryBatches = String(batch);
+        scheduleMockUpdate(() => {
+          mockApp.querySelector("#retry-count").textContent = `${3 + batch * 3} pending`;
+          mockApp.querySelector("#api-status").textContent = `Retry batch ${batch} finished.`;
+        }, batch % 2 === 1 ? 300 : 80);
+        setFeedback("Retry requested. Test rapid clicks and compare the queue with its entries.", "");
+        break;
+      }
       default:
         if (target.closest("#login-submit")) {
           setFeedback("Sign-in submitted. Check whether the app explains what happened.", "");
@@ -494,10 +576,27 @@
         ? `Demo reservation accepted. Contact on file: ${email}`
         : "Demo reservation accepted.";
       setFeedback("Reservation submitted to the local demo. Check the confirmation for exposed details.", "");
+    } else if (event.target.id === "profile-form") {
+      const name = mockApp.querySelector("#profile-name").value.slice(0, 80);
+      const bio = mockApp.querySelector("#profile-bio").value.slice(0, 150);
+      const saveNumber = (Number(mockApp.dataset.profileSaveNumber) || 0) + 1;
+      mockApp.dataset.profileSaveNumber = String(saveNumber);
+      scheduleMockUpdate(() => {
+        mockApp.querySelector("#profile-preview-name").textContent = name;
+        mockApp.querySelector("#profile-preview-bio").textContent = bio;
+        mockApp.querySelector("#profile-status").textContent = "Profile saved.";
+      }, saveNumber % 2 === 1 ? 300 : 80);
+      setFeedback("Profile save requested. Try editing and saving twice quickly to check for stale updates.", "");
     } else if (event.target.id === "search-form") {
       setFeedback("Search submitted. Check whether the results update or show an empty state.", "");
     } else {
       setFeedback("Sign-in submitted. Check whether the app explains what happened.", "");
+    }
+  });
+
+  mockApp.addEventListener("input", (event) => {
+    if (event.target.id === "profile-bio") {
+      mockApp.querySelector("#bio-counter").textContent = `${event.target.value.length + 1} / 150`;
     }
   });
 
@@ -515,6 +614,7 @@
     if (!currentLevel || foundBugs.size !== currentLevel.bugs.length) return;
     stopTimer();
     clearHint();
+    clearMockTimeouts();
     if (timedModeActive && remainingTime > 0) {
       timeBonus = remainingTime * TIME_BONUS_PER_SECOND;
       score += timeBonus;
@@ -523,6 +623,11 @@
     if (!savedProgress.completed.includes(currentLevel.id)) savedProgress.completed.push(currentLevel.id);
     const best = Number(savedProgress.bestScores[currentLevel.id]) || 0;
     savedProgress.bestScores[currentLevel.id] = Math.max(best, score);
+    savedProgress.campaignResults[currentLevel.id] = {
+      score,
+      bugsFound: foundBugs.size,
+      wrongFlags: penalties
+    };
     saveProgress();
     renderLevels();
 
@@ -558,11 +663,69 @@
     const levelIndex = levels.indexOf(currentLevel);
     const next = levels[levelIndex + 1];
     const nextButton = document.getElementById("next-case");
-    nextButton.hidden = !next;
-    nextButton.textContent = next ? `Next case  →` : "Play again";
-    nextButton.onclick = () => next ? startLevel(next) : showScreen("levels");
+    nextButton.hidden = false;
+    nextButton.textContent = next ? "Next case  →" : "Final results  →";
+    nextLevel = next || null;
     showScreen("complete");
-    document.getElementById("complete-title").focus();
+  }
+
+  function campaignSummary() {
+    const records = levels.map((level) => savedProgress.campaignResults[level.id]).filter(Boolean);
+    const bugsFoundTotal = records.reduce((total, result) => total + result.bugsFound, 0);
+    const wrongFlagsTotal = records.reduce((total, result) => total + result.wrongFlags, 0);
+    const totalAttempts = bugsFoundTotal + wrongFlagsTotal;
+    return {
+      completedLevels: records.length,
+      totalScore: records.reduce((total, result) => total + result.score, 0),
+      bugsFound: bugsFoundTotal,
+      totalBugs: levels.reduce((total, level) => total + level.bugs.length, 0),
+      accuracy: totalAttempts === 0 ? 0 : Math.round((bugsFoundTotal / totalAttempts) * 100)
+    };
+  }
+
+  function qaRank(accuracy) {
+    if (accuracy >= 95) return "Principal QA";
+    if (accuracy >= 90) return "Lead QA";
+    if (accuracy >= 80) return "Senior QA";
+    if (accuracy >= 70) return "QA Analyst";
+    if (accuracy >= 60) return "Junior QA";
+    return "Intern QA";
+  }
+
+  function updateFinalResults() {
+    const summary = campaignSummary();
+    document.getElementById("campaign-score").textContent = String(summary.totalScore);
+    document.getElementById("campaign-bugs").textContent = `${summary.bugsFound} / ${summary.totalBugs}`;
+    document.getElementById("campaign-accuracy").textContent = `${summary.accuracy}%`;
+    document.getElementById("qa-rank").textContent = qaRank(summary.accuracy);
+    document.getElementById("final-description").textContent =
+      `${summary.completedLevels} of ${levels.length} cases completed. Accuracy is based on correctly flagged bugs versus all flag attempts.`;
+  }
+
+  function showFinalResults() {
+    updateFinalResults();
+    document.getElementById("reset-status").textContent = "";
+    showScreen("final");
+  }
+
+  function resetProgress() {
+    const status = document.getElementById("reset-status");
+    if (!window.confirm("Reset all saved progress, case scores, and campaign results in this browser? This cannot be undone.")) {
+      status.textContent = "Reset cancelled. Your progress is unchanged.";
+      return;
+    }
+
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      savedProgress = emptyProgress();
+      storageIssue = "";
+      showStorageIssue();
+      renderLevels();
+      updateFinalResults();
+      status.textContent = "Saved progress, scores, and campaign results were reset.";
+    } catch {
+      status.textContent = "Progress could not be reset in this browser. Check local storage permissions and try again.";
+    }
   }
 
   document.getElementById("start-button").addEventListener("click", () => {
@@ -572,11 +735,18 @@
   function leaveLevel(screen) {
     stopTimer();
     clearHint();
+    clearMockTimeouts();
     pendingReport = null;
     resetReportPanel();
     showScreen(screen);
   }
 
+  document.getElementById("how-to-button").addEventListener("click", () => showScreen("howTo"));
+  document.getElementById("how-to-cases").addEventListener("click", () => {
+    renderLevels();
+    showScreen("levels");
+  });
+  document.getElementById("how-to-back").addEventListener("click", () => showScreen("start"));
   document.getElementById("back-home").addEventListener("click", () => leaveLevel("start"));
   document.getElementById("brand-home").addEventListener("click", (event) => {
     event.preventDefault();
@@ -590,6 +760,15 @@
     renderLevels();
     showScreen("levels");
   });
+  document.getElementById("next-case").addEventListener("click", () => {
+    if (nextLevel) startLevel(nextLevel);
+    else showFinalResults();
+  });
+  document.getElementById("results-to-levels").addEventListener("click", () => {
+    renderLevels();
+    showScreen("levels");
+  });
+  document.getElementById("reset-progress").addEventListener("click", resetProgress);
   document.getElementById("mode-toggle").addEventListener("click", () => {
     flagMode = !flagMode;
     updateMode();

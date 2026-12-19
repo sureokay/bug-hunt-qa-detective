@@ -443,5 +443,275 @@ window.GAME_LEVELS = [
         explanation: "The page says 20 results were found while only four result cards are shown. The count and visible results should agree."
       }
     ]
+  },
+  {
+    id: "payment",
+    title: "The Checkout Change",
+    description: "A payment summary is off by just a few cents. Follow each amount, test rapid actions, and protect the checkout details.",
+    timeLimitSeconds: 240,
+    appHtml: `
+      <div class="payment-app">
+        <header class="payment-header">
+          <div class="payment-brand"><span class="payment-mark">M</span> Morrow <small>OBJECTS FOR EVERY DAY</small></div>
+          <span class="payment-secure">⌑ SECURE CHECKOUT</span>
+        </header>
+        <div class="payment-content">
+          <div class="payment-title-row"><div><p class="payment-eyebrow">STEP 2 OF 2</p><h2>Review and pay</h2></div><span class="payment-order">ORDER #M-2048</span></div>
+          <div class="payment-columns">
+            <section class="payment-details">
+              <h3>Payment method</h3>
+              <div class="payment-method"><span class="card-symbol" aria-hidden="true">▰</span><span>Visa ending in 4242<small>Expires 09/27</small></span><span class="payment-change">Change</span></div>
+              <label class="payment-field" for="billing-postal">Billing ZIP / postal code
+                <input id="billing-postal" type="text" value="02139" autocomplete="off">
+              </label>
+              <div class="payment-token-row"><span>Saved payment reference</span><code id="payment-token">tok_demo_checkout_7f3a</code></div>
+              <button class="payment-place-order" id="place-order" type="button" data-action="place-order">Place order <span aria-hidden="true">→</span></button>
+              <p class="payment-sandbox-note">Sandbox checkout · No payment is processed</p>
+            </section>
+            <aside class="payment-summary">
+              <h3>Order summary <span>2 items</span></h3>
+              <div class="payment-item"><span>Canvas market tote × 1</span><strong>$32.00</strong></div>
+              <div class="payment-item"><span>Everyday mug × 1</span><strong>$17.99</strong></div>
+              <div class="payment-rule"></div>
+              <div class="payment-row"><span>Subtotal</span><span>$49.99</span></div>
+              <div class="payment-row"><span>Member discount (10%)</span><span id="discount-amount">−$4.99</span></div>
+              <div class="payment-row"><span>Shipping</span><span>Free</span></div>
+              <div class="payment-row"><span>Tax (8.25%)</span><span id="tax-amount">$3.70</span></div>
+              <div class="payment-total"><span>Total due</span><strong id="checkout-total">$48.70</strong></div>
+              <p class="payment-auth" id="authorized-amount">Pending card authorization: $48.71</p>
+              <div class="gift-credit">
+                <div><strong>Gift credit</strong><small>Available balance: $10.00</small></div>
+                <span id="credit-applied">Applied: $0.00</span>
+                <button type="button" id="apply-credit" data-action="apply-credit">Apply $10</button>
+              </div>
+              <p class="payment-status" id="payment-status" aria-live="polite"></p>
+            </aside>
+          </div>
+        </div>
+      </div>`,
+    bugs: [
+      {
+        id: "payment-discount-rounding",
+        target: "#discount-amount",
+        title: "Discount rounds down by one cent",
+        category: "Functional",
+        severity: "Major",
+        explanation: "Ten percent of $49.99 is $4.999, which rounds to $5.00 for currency. The displayed $4.99 undercharges the discount by one cent."
+      },
+      {
+        id: "payment-tax-rounding",
+        target: "#tax-amount",
+        title: "Tax amount is rounded incorrectly",
+        category: "Functional",
+        severity: "Major",
+        explanation: "After a $5.00 discount the taxable amount is $44.99; at 8.25% the tax rounds to $3.71, not $3.70."
+      },
+      {
+        id: "payment-authorization-mismatch",
+        target: "#authorized-amount",
+        title: "Authorization amount differs from checkout total",
+        category: "Functional",
+        severity: "Major",
+        explanation: "The pending authorization is $48.71 while the order total says $48.70. The final amount shown to the customer must match the amount sent for authorization."
+      },
+      {
+        id: "payment-double-credit",
+        target: "#apply-credit",
+        title: "Rapid clicks apply gift credit twice",
+        category: "Functional",
+        severity: "Major",
+        explanation: "Two quick clicks can apply the same $10 credit more than once. Disable or make the operation idempotent while an application is pending."
+      },
+      {
+        id: "payment-token-exposed",
+        target: "#payment-token",
+        title: "Payment reference is exposed in the page",
+        category: "Security",
+        severity: "Critical",
+        explanation: "A payment token is printed in the visible checkout details. Even a demo token should be kept out of customer-facing content; real payment references must be handled carefully."
+      },
+      {
+        id: "payment-postal-validation",
+        target: "#billing-postal",
+        title: "Postal code is not validated",
+        category: "Validation",
+        severity: "Minor",
+        explanation: "The billing postal field accepts arbitrary text without checking its expected format."
+      }
+    ]
+  },
+  {
+    id: "profile",
+    title: "The Profile Switchback",
+    description: "An editable profile looks straightforward. Try quick successive saves and compare the form with its public preview.",
+    timeLimitSeconds: 240,
+    appHtml: `
+      <div class="profile-app">
+        <header class="profile-header"><span class="profile-wordmark">COMMONPLACE</span><span class="profile-account">DEMO ACCOUNT · PROFILE</span></header>
+        <div class="profile-layout">
+          <section class="profile-editor">
+            <p class="profile-eyebrow">YOUR ACCOUNT</p>
+            <h2>Edit profile</h2>
+            <form id="profile-form" class="profile-form" novalidate>
+              <div class="profile-avatar-row"><div id="profile-avatar" class="profile-avatar">BD</div><div><strong>Profile photo</strong><p>Change your initials or add a photo</p></div></div>
+              <label class="profile-field" for="profile-name">Display name
+                <input id="profile-name" type="text" value="Bhargav Desai" maxlength="80" autocomplete="off">
+              </label>
+              <label class="profile-field" for="profile-email">Email address
+                <input id="profile-email" type="text" value="bhargav@example.test" autocomplete="off">
+              </label>
+              <label class="profile-field" for="profile-bio">Short bio
+                <textarea id="profile-bio" maxlength="150" rows="3">Curious about how thoughtful products are made.</textarea>
+              </label>
+              <div class="profile-counter-row"><span>Keep it under 150 characters</span><span id="bio-counter">47 / 150</span></div>
+              <label class="profile-field" for="profile-timezone">Time zone
+                <select id="profile-timezone"><option value="America/Los_Angeles">Pacific Time (UTC−08:00)</option><option value="America/New_York">Eastern Time (UTC−05:00)</option><option value="Europe/London">London (UTC+00:00)</option></select>
+              </label>
+              <p class="profile-timezone-summary" id="timezone-summary">Public preview time zone: UTC+01:00</p>
+              <button class="profile-save" id="profile-save" type="submit">Save profile</button>
+              <p class="profile-status" id="profile-status" aria-live="polite"></p>
+            </form>
+          </section>
+          <aside class="profile-preview">
+            <p class="profile-eyebrow">PUBLIC PROFILE PREVIEW</p>
+            <div class="profile-public-avatar" aria-hidden="true">BD</div>
+            <h3 id="profile-preview-name">Bhargav Desai</h3>
+            <p id="profile-preview-bio">Curious about how thoughtful products are made.</p>
+            <div class="profile-public-contact"><span>CONTACT SHOWN PUBLICLY</span><strong id="public-phone">+1 (555) 010-0042</strong></div>
+            <p class="profile-preview-footnote">Preview updates when changes save.</p>
+          </aside>
+        </div>
+        <p class="profile-demo-note">Sample profile only · Changes stay in this mock screen</p>
+      </div>`,
+    bugs: [
+      {
+        id: "profile-race",
+        target: "#profile-save",
+        title: "Older save response overwrites the newer profile",
+        category: "Functional",
+        severity: "Major",
+        explanation: "If two profile saves happen close together, the older delayed response can arrive last and replace the newer name. Ignore stale responses or sequence updates."
+      },
+      {
+        id: "profile-counter",
+        target: "#bio-counter",
+        title: "Bio character count is one too high",
+        category: "UI",
+        severity: "Minor",
+        explanation: "The character counter adds one to the actual bio length, so the displayed count is inconsistent with the text entered."
+      },
+      {
+        id: "profile-timezone",
+        target: "#timezone-summary",
+        title: "Preview time zone does not match the selection",
+        category: "Functional",
+        severity: "Major",
+        explanation: "The form selects Pacific Time, but the public preview says UTC+01:00. The saved profile and preview should use the same time zone."
+      },
+      {
+        id: "profile-public-phone",
+        target: "#public-phone",
+        title: "Private contact number is shown publicly",
+        category: "Security",
+        severity: "Critical",
+        explanation: "The preview exposes a contact number without a visibility control. Private profile details should not appear publicly by default."
+      },
+      {
+        id: "profile-email-validation",
+        target: "#profile-email",
+        title: "Profile email accepts invalid addresses",
+        category: "Validation",
+        severity: "Major",
+        explanation: "The email field is plain text and the form skips validation, so malformed addresses are accepted."
+      },
+      {
+        id: "profile-avatar-name",
+        target: "#profile-avatar",
+        title: "Profile avatar has no accessible name",
+        category: "Accessibility",
+        severity: "Minor",
+        explanation: "The avatar initials are meaningful, but the element has no accessible name for assistive technology."
+      }
+    ]
+  },
+  {
+    id: "api-dashboard",
+    title: "The Dashboard Drift",
+    description: "An API operations dashboard reports healthy services and retry queues. Compare the details, then inspect the error logs.",
+    timeLimitSeconds: 270,
+    appHtml: `
+      <div class="api-app">
+        <header class="api-header"><div class="api-brand"><span class="api-brand-mark">⌘</span> Relay <small>OPERATIONS</small></div><span class="api-live"><i></i> SYSTEM STATUS</span></header>
+        <div class="api-content">
+          <div class="api-heading"><div><p class="api-eyebrow">SERVICE OVERVIEW</p><h2>API health</h2></div><span class="api-updated">Updated just now</span></div>
+          <div class="api-metrics">
+            <div class="api-metric"><span>REQUESTS / MIN</span><strong>1,248</strong><small>↑ 4.2%</small></div>
+            <div class="api-metric"><span>ERRORS</span><strong id="error-count">18 / 1,000</strong><small>Last 15 minutes</small></div>
+            <div class="api-metric"><span>ERROR RATE</span><strong id="error-rate">0.18%</strong><small>Target &lt; 1%</small></div>
+          </div>
+          <div class="api-toolbar"><h3>Recent errors</h3><label for="service-filter">Service <select id="service-filter"><option>Payments API</option><option>Orders API</option><option>Profile API</option></select></label></div>
+          <div class="api-log">
+            <div class="api-log-header"><span>TIME</span><span>SERVICE</span><span>STATUS</span><span>DETAIL</span></div>
+            <div class="api-log-row"><span id="log-timestamp">09:14:32Z</span><span>Payments API</span><b>429</b><span>Rate limit reached</span></div>
+            <div class="api-log-row"><span>09:12:08Z</span><span>Payments API</span><b>503</b><span>Upstream timeout</span></div>
+            <div class="api-log-row api-secret-row"><span>09:10:41Z</span><span>Payments API</span><b>401</b><span>Authorization: Bearer <code id="api-token">DEMO_TOKEN_SAMPLE_001</code></span></div>
+          </div>
+          <div class="api-actions">
+            <div class="retry-card"><div><span>RETRY QUEUE</span><strong id="retry-count">3 pending</strong></div><button id="retry-all" type="button" data-action="retry-all">Retry all</button></div>
+            <p class="api-status" id="api-status" aria-live="polite"></p>
+          </div>
+          <p class="api-footnote">Simulated telemetry · No API calls are made</p>
+        </div>
+      </div>`,
+    bugs: [
+      {
+        id: "api-error-rate",
+        target: "#error-rate",
+        title: "Error rate conflicts with the error count",
+        category: "Functional",
+        severity: "Major",
+        explanation: "18 errors out of 1,000 requests is 1.8%, not 0.18%. The dashboard metrics disagree by a factor of ten."
+      },
+      {
+        id: "api-service-filter",
+        target: "#service-filter",
+        title: "Service filter does not update the error list",
+        category: "Functional",
+        severity: "Major",
+        explanation: "Choosing Orders API leaves the Payments API log rows visible. The table should reflect the selected service."
+      },
+      {
+        id: "api-timestamp",
+        target: "#log-timestamp",
+        title: "Timestamp format is inconsistent",
+        category: "UI",
+        severity: "Minor",
+        explanation: "The first timestamp includes a trailing Z while the neighboring entries do not, making the displayed time-zone convention inconsistent."
+      },
+      {
+        id: "api-token",
+        target: "#api-token",
+        title: "Authorization token appears in an error log",
+        category: "Security",
+        severity: "Critical",
+        explanation: "A bearer-style credential is included in visible logs. Tokens should be redacted before logs are stored or displayed."
+      },
+      {
+        id: "api-retry-race",
+        target: "#retry-all",
+        title: "Concurrent retry clicks create duplicate work",
+        category: "Functional",
+        severity: "Major",
+        explanation: "Rapid retry clicks enqueue the same pending requests more than once. Disable the action while a retry is running or deduplicate by request ID."
+      },
+      {
+        id: "api-retry-count",
+        target: "#retry-count",
+        title: "Retry queue count does not match its entries",
+        category: "Functional",
+        severity: "Minor",
+        explanation: "The dashboard reports three pending retries, but only two request rows are listed in the queue."
+      }
+    ]
   }
 ];

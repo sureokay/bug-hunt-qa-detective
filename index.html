@@ -24,12 +24,15 @@
     <section class="screen start-screen" id="start-screen" aria-labelledby="start-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT CASE IS OPEN</p>
-        <h1 id="start-title">Good software<br>doesn’t happen <em>by accident.</em></h1>
+        <h1 id="start-title" tabindex="-1">Good software<br>doesn’t happen <em>by accident.</em></h1>
         <p class="hero-description">Step into the QA lab. Test everyday apps, spot what others miss, and make every click count.</p>
-        <button class="button button-primary button-large" id="start-button" type="button">
-          Open the case file <span aria-hidden="true">↗</span>
-        </button>
-        <p class="micro-copy">2 cases · No downloads · Just your instincts</p>
+        <div class="start-actions">
+          <button class="button button-primary button-large" id="start-button" type="button">
+            Open the case file <span aria-hidden="true">↗</span>
+          </button>
+          <button class="how-to-link" id="how-to-button" type="button"><span aria-hidden="true">?</span> How to play</button>
+        </div>
+        <p class="micro-copy">8 cases · No downloads · Just your instincts</p>
         <p class="storage-note" id="storage-note" role="status" hidden></p>
       </div>
       <aside class="case-preview" aria-label="Case preview">
@@ -46,13 +49,13 @@
         <div class="preview-rule"></div>
         <p class="preview-quote">“The details are not the details. They make the design.”</p>
       </aside>
-      <div class="hero-index" aria-hidden="true">01 <span>/</span> 02</div>
+      <div class="hero-index" aria-hidden="true">01 <span>/</span> 08</div>
     </section>
 
     <section class="screen level-screen" id="level-screen" aria-labelledby="levels-title" hidden>
       <div class="page-heading">
         <p class="eyebrow">THE INVESTIGATION BOARD</p>
-        <h1 id="levels-title">Choose your <em>case.</em></h1>
+        <h1 id="levels-title" tabindex="-1">Choose your <em>case.</em></h1>
         <p>Every screen has a story. Look closer, test everything, trust your instincts.</p>
       </div>
       <label class="timed-setting" for="timed-mode">
@@ -63,12 +66,31 @@
       <button class="button button-quiet" id="back-home" type="button">← Back to briefing</button>
     </section>
 
+    <section class="screen how-to-screen" id="how-to-screen" aria-labelledby="how-to-title" hidden>
+      <div class="how-to-heading">
+        <p class="eyebrow">THE FIELD GUIDE</p>
+        <h1 id="how-to-title" tabindex="-1">How to <em>play.</em></h1>
+        <p>Think like a tester: explore first, report clearly, and learn from every case.</p>
+      </div>
+      <div class="how-to-grid">
+        <article class="how-to-card"><span class="how-to-number">01</span><h2>Investigate</h2><p>Choose a case and interact with its mock app. Try the controls, compare the details, and check what happens after actions.</p></article>
+        <article class="how-to-card"><span class="how-to-number">02</span><h2>Flag a bug</h2><p>Switch to Flag mode, then select the suspicious element. Correct flags open a report; incorrect flags cost points.</p></article>
+        <article class="how-to-card"><span class="how-to-number">03</span><h2>Write the report</h2><p>Match the bug’s severity and category for full points. A title plus reproduction steps earns a small bonus. You may skip a report for fewer points.</p></article>
+        <article class="how-to-card"><span class="how-to-number">04</span><h2>Use your toolkit</h2><p>Each case gives you three hints; each costs 50 points. Timed runs are optional and award 2 points per second remaining.</p></article>
+      </div>
+      <p class="how-to-sandbox"><span aria-hidden="true">⌑</span> These are simulations only. No payments, profile edits, or API requests leave your browser.</p>
+      <div class="how-to-actions">
+        <button class="button button-primary" id="how-to-cases" type="button">Choose a case <span aria-hidden="true">↗</span></button>
+        <button class="button button-quiet" id="how-to-back" type="button">← Back to briefing</button>
+      </div>
+    </section>
+
     <section class="screen game-screen" id="game-screen" aria-labelledby="game-title" hidden>
       <div class="game-heading">
         <div>
           <button class="text-button" id="back-to-levels" type="button">← CASE FILES</button>
           <p class="eyebrow" id="game-case-number">CASE 01</p>
-          <h1 id="game-title">Case title</h1>
+          <h1 id="game-title" tabindex="-1">Case title</h1>
           <p class="game-description" id="game-description"></p>
         </div>
         <div class="hud" aria-label="Case progress">
@@ -185,6 +207,27 @@
         <div class="complete-actions">
           <button class="button button-primary" id="next-case" type="button">Next case <span aria-hidden="true">↗</span></button>
           <button class="button button-quiet" id="complete-to-levels" type="button">Case files</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen final-screen" id="final-screen" aria-labelledby="final-title" hidden>
+      <div class="final-card">
+        <p class="eyebrow">CAMPAIGN RESULTS</p>
+        <div class="final-emblem" aria-hidden="true">✦</div>
+        <h1 id="final-title" tabindex="-1">The case files<br><em>are yours.</em></h1>
+        <p class="final-description" id="final-description"></p>
+        <p class="qa-rank" id="qa-rank">Intern QA</p>
+        <p class="rank-caption">YOUR QA RANK</p>
+        <div class="final-results-grid">
+          <div><span>TOTAL SCORE</span><strong id="campaign-score">0</strong></div>
+          <div><span>BUGS FOUND</span><strong id="campaign-bugs">0 / 0</strong></div>
+          <div><span>ACCURACY</span><strong id="campaign-accuracy">0%</strong></div>
+        </div>
+        <p class="reset-status" id="reset-status" role="status" aria-live="polite"></p>
+        <div class="final-actions">
+          <button class="button button-primary" id="results-to-levels" type="button">Case files <span aria-hidden="true">↗</span></button>
+          <button class="button button-quiet" id="reset-progress" type="button">Reset progress</button>
         </div>
       </div>
     </section>
