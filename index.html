@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a30">
+  <meta name="description" content="A hands-on QA detective game. Test mock apps, find defects, and build your bug-hunting skills.">
+  <link rel="icon" href="data:,">
+  <title>Bug Hunt: The QA Detective</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="levels.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="Bug Hunt home">
+        <span class="brand-mark" aria-hidden="true">B<span>!</span></span>
+        <span>BUG HUNT <small>QA DETECTIVE</small></span>
+      </a>
+      <span class="edition">FIELD NOTES · VOL. 01</span>
+    </header>
+
+    <section class="screen start-screen" id="start-screen" aria-labelledby="start-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT CASE IS OPEN</p>
+        <h1 id="start-title">Good software<br>doesn’t happen <em>by accident.</em></h1>
+        <p class="hero-description">Step into the QA lab. Test everyday apps, spot what others miss, and make every click count.</p>
+        <button class="button button-primary button-large" id="start-button" type="button">
+          Open the case file <span aria-hidden="true">↗</span>
+        </button>
+        <p class="micro-copy">2 cases · No downloads · Just your instincts</p>
+        <p class="storage-note" id="storage-note" role="status" hidden></p>
+      </div>
+      <aside class="case-preview" aria-label="Case preview">
+        <div class="preview-top"><span>CASE FILE 001</span><span class="status-chip">UNSOLVED</span></div>
+        <div class="preview-art" aria-hidden="true">
+          <div class="magnifier"><span>!</span></div>
+          <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">+</span>
+          <div class="art-grid"></div>
+        </div>
+        <div class="preview-bottom">
+          <div><span class="preview-label">YOUR ROLE</span><strong>Quality detective</strong></div>
+          <div class="preview-stamp">EST.<br>20<span>24</span></div>
+        </div>
+        <div class="preview-rule"></div>
+        <p class="preview-quote">“The details are not the details. They make the design.”</p>
+      </aside>
+      <div class="hero-index" aria-hidden="true">01 <span>/</span> 02</div>
+    </section>
+
+    <section class="screen level-screen" id="level-screen" aria-labelledby="levels-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">THE INVESTIGATION BOARD</p>
+        <h1 id="levels-title">Choose your <em>case.</em></h1>
+        <p>Every screen has a story. Look closer, test everything, trust your instincts.</p>
+      </div>
+      <div class="level-grid" id="level-list" aria-label="Available cases"></div>
+      <button class="button button-quiet" id="back-home" type="button">← Back to briefing</button>
+    </section>
+
+    <section class="screen game-screen" id="game-screen" aria-labelledby="game-title" hidden>
+      <div class="game-heading">
+        <div>
+          <button class="text-button" id="back-to-levels" type="button">← CASE FILES</button>
+          <p class="eyebrow" id="game-case-number">CASE 01</p>
+          <h1 id="game-title">Case title</h1>
+          <p class="game-description" id="game-description"></p>
+        </div>
+        <div class="hud" aria-label="Case progress">
+          <div class="hud-item"><span>SCORE</span><strong id="score-value">0</strong></div>
+          <div class="hud-item"><span>FOUND</span><strong><span id="found-value">0</span><i> / </i><span id="total-value">0</span></strong></div>
+          <div class="hud-item hud-penalty"><span>PENALTIES</span><strong id="penalty-value">0</strong></div>
+        </div>
+      </div>
+
+      <div class="investigation-layout">
+        <section class="workbench" aria-label="Mock application under test">
+          <div class="workbench-bar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="workbench-caption">LIVE TEST ENVIRONMENT</span>
+            <span class="secure-mark"><span aria-hidden="true">⌑</span> SANDBOX</span>
+          </div>
+          <div class="mock-viewport" id="mock-app" tabindex="-1"></div>
+        </section>
+        <aside class="inspector">
+          <div class="inspector-heading">
+            <span class="inspector-icon" aria-hidden="true">⌕</span>
+            <div><p class="eyebrow">YOUR TOOLKIT</p><h2>Inspector</h2></div>
+          </div>
+          <p class="inspector-intro">Test the mock app, then flag anything that feels off.</p>
+          <button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false">
+            <span class="mode-indicator" aria-hidden="true"></span>
+            <span><strong id="mode-title">Investigate mode</strong><small id="mode-description">Interact with the app</small></span>
+            <span class="mode-switch" aria-hidden="true"></span>
+          </button>
+          <p class="mode-tip" id="mode-tip">Try the controls first. Switch to Flag mode when you’re ready to report a bug.</p>
+          <div class="feedback" id="game-feedback" role="status" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">✦</span>
+            <p>Case loaded. Take a closer look at the app.</p>
+          </div>
+          <div class="found-heading"><span>CASE NOTES</span><span id="notes-count">0 / 0</span></div>
+          <ul class="found-list" id="found-list" aria-label="Bugs found"></ul>
+          <button class="button button-quiet button-small" id="restart-level" type="button">↻ Restart case</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen complete-screen" id="complete-screen" aria-labelledby="complete-title" hidden>
+      <div class="complete-card">
+        <p class="eyebrow">CASE CLOSED</p>
+        <div class="complete-stamp" aria-hidden="true">✓</div>
+        <h1 id="complete-title" tabindex="-1">Sharp eyes.<br><em>Case closed.</em></h1>
+        <p class="complete-description" id="complete-description"></p>
+        <div class="star-rating" id="star-rating" role="img" aria-label="0 out of 3 stars"></div>
+        <div class="results-strip">
+          <div><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
+          <div><span>BUGS FOUND</span><strong id="final-found">0 / 0</strong></div>
+          <div><span>PENALTIES</span><strong id="final-penalties">0</strong></div>
+        </div>
+        <div class="complete-actions">
+          <button class="button button-primary" id="next-case" type="button">Next case <span aria-hidden="true">↗</span></button>
+          <button class="button button-quiet" id="complete-to-levels" type="button">Case files</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>BUG HUNT <span class="footer-separator">/</span> BUILT FOR CURIOUS MINDS</span><span>ALL CASES ARE SIMULATED · NO DATA LEAVES YOUR BROWSER</span></footer>
+  </main>
+</body>
+</html>
