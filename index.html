@@ -55,6 +55,10 @@
         <h1 id="levels-title">Choose your <em>case.</em></h1>
         <p>Every screen has a story. Look closer, test everything, trust your instincts.</p>
       </div>
+      <label class="timed-setting" for="timed-mode">
+        <input id="timed-mode" type="checkbox">
+        <span class="timed-setting-copy"><strong>Timed challenge</strong><small>Optional · earn 2 bonus points for each second remaining</small></span>
+      </label>
       <div class="level-grid" id="level-list" aria-label="Available cases"></div>
       <button class="button button-quiet" id="back-home" type="button">← Back to briefing</button>
     </section>
@@ -71,6 +75,7 @@
           <div class="hud-item"><span>SCORE</span><strong id="score-value">0</strong></div>
           <div class="hud-item"><span>FOUND</span><strong><span id="found-value">0</span><i> / </i><span id="total-value">0</span></strong></div>
           <div class="hud-item hud-penalty"><span>PENALTIES</span><strong id="penalty-value">0</strong></div>
+          <div class="hud-item hud-timer" id="timer-hud" role="timer" aria-label="Time remaining" hidden><span>TIME LEFT</span><strong id="timer-value">03:00</strong></div>
         </div>
       </div>
 
@@ -95,6 +100,11 @@
             <span class="mode-switch" aria-hidden="true"></span>
           </button>
           <p class="mode-tip" id="mode-tip">Try the controls first. Switch to Flag mode when you’re ready to report a bug.</p>
+          <button class="hint-button" id="hint-button" type="button" aria-label="Use a hint, 3 remaining, costs 50 points">
+            <span class="hint-icon" aria-hidden="true">✦</span>
+            <span><strong>Use a hint</strong><small><span id="hint-count">3</span> left · costs 50 points</small></span>
+          </button>
+          <p class="hint-tip" id="hint-tip" aria-live="polite">Three hints per case. Each briefly highlights a new bug area and costs 50 points.</p>
           <div class="feedback" id="game-feedback" role="status" aria-live="polite">
             <span class="feedback-icon" aria-hidden="true">✦</span>
             <p>Case loaded. Take a closer look at the app.</p>
@@ -170,6 +180,7 @@
           <div><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
           <div><span>BUGS FOUND</span><strong id="final-found">0 / 0</strong></div>
           <div><span>PENALTIES</span><strong id="final-penalties">0</strong></div>
+          <div id="timed-result" hidden><span>TIME BONUS</span><strong id="final-time-bonus">+0</strong></div>
         </div>
         <div class="complete-actions">
           <button class="button button-primary" id="next-case" type="button">Next case <span aria-hidden="true">↗</span></button>
