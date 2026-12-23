@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a30">
-  <meta name="description" content="Two browser-based practice games: hunt defects in mock apps and spot unreliable claims in sample AI answers.">
-  <link rel="icon" href="data:,">
-  <title>QA Detective Arcade: Bug Hunt &amp; Hallucination Hunter</title>
+  <meta name="description" content="Five browser-based games for QA, edge-case thinking, AI literacy, CI/CD strategy, and daily tech vocabulary.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>QA Detective Arcade: Five Free Software Testing Games</title>
   <link rel="stylesheet" href="style.css">
   <script src="levels.js" defer></script>
   <script src="game.js" defer></script>
@@ -23,17 +23,38 @@
 
     <section class="screen start-screen" id="start-screen" aria-labelledby="start-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT CASE IS OPEN</p>
-        <h1 id="start-title" tabindex="-1">Good software<br>doesn’t happen <em>by accident.</em></h1>
-        <p class="hero-description">Step into the QA lab. Test everyday apps, challenge suspicious AI answers, and make every observation count.</p>
-        <div class="start-actions">
-          <button class="button button-primary button-large" id="start-button" type="button">
-            Bug Hunt: open a case <span aria-hidden="true">↗</span>
+        <p class="eyebrow"><span class="live-dot"></span> FIVE WAYS TO TEST YOUR INSTINCTS</p>
+        <h1 id="start-title" tabindex="-1">Think sharp.<br>Test <em>everything.</em></h1>
+        <p class="hero-description">Pick a quick challenge to practice QA, AI literacy, edge-case testing, release strategy, or tech vocabulary.</p>
+        <div class="game-choice-grid">
+          <button class="game-choice-card choice-bug-hunt" id="start-button" type="button">
+            <span class="choice-icon" aria-hidden="true">⌕</span>
+            <span class="choice-copy"><strong>Bug Hunt</strong><small>Find defects and write reports across 8 mock apps.</small></span>
+            <span class="choice-arrow" aria-hidden="true">↗</span>
           </button>
-          <button class="button button-hunter" id="hunter-open" type="button">Hallucination Hunter <span aria-hidden="true">✦</span></button>
-          <button class="how-to-link" id="how-to-button" type="button"><span aria-hidden="true">?</span> How to play</button>
+          <button class="game-choice-card choice-hallucination" id="hunter-open" type="button">
+            <span class="choice-icon" aria-hidden="true">✦</span>
+            <span class="choice-copy"><strong>Hallucination Hunter</strong><small>Spot false claims and made-up citations before time runs out.</small></span>
+            <span class="choice-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game-choice-card choice-dungeon" id="dungeon-open" type="button">
+            <span class="choice-icon" aria-hidden="true">⚔</span>
+            <span class="choice-copy"><strong>Dungeon of Edge Cases</strong><small>Defeat boundary bugs with the right test input.</small></span>
+            <span class="choice-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game-choice-card choice-pipeline" id="pipeline-open" type="button">
+            <span class="choice-icon" aria-hidden="true">⇢</span>
+            <span class="choice-copy"><strong>Pipeline Panic</strong><small>Place CI/CD defenses and stop release-blocking threats.</small></span>
+            <span class="choice-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game-choice-card choice-word" id="word-open" type="button">
+            <span class="choice-icon" aria-hidden="true">▦</span>
+            <span class="choice-copy"><strong>Word Ladder of Tech</strong><small>Crack today's five-letter software puzzle in six guesses.</small></span>
+            <span class="choice-arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
-        <p class="micro-copy">2 games · 8 QA cases · 10 AI-literacy rounds · No downloads</p>
+        <button class="how-to-link" id="how-to-button" type="button"><span aria-hidden="true">?</span> How to play</button>
+        <p class="micro-copy">5 games · No downloads · No network calls · Progress stays in this browser</p>
         <p class="storage-note" id="storage-note" role="status" hidden></p>
       </div>
       <aside class="case-preview" aria-label="Case preview">
@@ -50,7 +71,7 @@
         <div class="preview-rule"></div>
         <p class="preview-quote">“The details are not the details. They make the design.”</p>
       </aside>
-      <div class="hero-index" aria-hidden="true">01 <span>/</span> 08</div>
+      <div class="hero-index" aria-hidden="true">01 <span>/</span> 05</div>
     </section>
 
     <section class="screen level-screen" id="level-screen" aria-labelledby="levels-title" hidden>
@@ -79,6 +100,9 @@
         <article class="how-to-card"><span class="how-to-number">03</span><h2>Write the report</h2><p>Match the bug’s severity and category for full points. A title plus reproduction steps earns a small bonus. You may skip a report for fewer points.</p></article>
         <article class="how-to-card"><span class="how-to-number">04</span><h2>Use your toolkit</h2><p>Each case gives you three hints; each costs 50 points. Timed runs are optional and award 2 points per second remaining.</p></article>
         <article class="how-to-card"><span class="how-to-number">05</span><h2>Hunt AI mistakes</h2><p>In Hallucination Hunter, select the unreliable claim before time runs out. Correct answers build streak bonuses; explanations reveal why the claim fails.</p></article>
+        <article class="how-to-card"><span class="how-to-number">06</span><h2>Test the boundaries</h2><p>In Dungeon of Edge Cases, choose input cards that expose null, empty, negative, special-character, and off-by-one defects.</p></article>
+        <article class="how-to-card"><span class="how-to-number">07</span><h2>Defend the pipeline</h2><p>In Pipeline Panic, position linters, tests, and reviews to intercept simulated defects as they move toward deployment.</p></article>
+        <article class="how-to-card"><span class="how-to-number">08</span><h2>Play today's word</h2><p>Word Ladder of Tech offers one UTC-dated puzzle per day. Share a result grid without revealing the answer; your streak is saved locally.</p></article>
       </div>
       <p class="how-to-sandbox"><span aria-hidden="true">⌑</span> These are simulations only. No payments, profile edits, or API requests leave your browser.</p>
       <div class="how-to-actions">
@@ -303,7 +327,150 @@
       </div>
     </section>
 
-    <footer class="footer"><span>QA DETECTIVE ARCADE <span class="footer-separator">/</span> BUILT FOR CURIOUS MINDS</span><span>LOCAL PRACTICE GAMES · NO DATA LEAVES YOUR BROWSER</span></footer>
+    <section class="screen dungeon-intro-screen" id="dungeon-intro-screen" aria-labelledby="dungeon-intro-title" hidden>
+      <div class="mode-intro-card">
+        <button class="text-button mode-back" id="dungeon-back" type="button">← GAME SELECT</button>
+        <p class="eyebrow dungeon-eyebrow">TEST THE EDGE</p>
+        <h1 id="dungeon-intro-title" tabindex="-1">Dungeon of<br><em>Edge Cases.</em></h1>
+        <p class="mode-intro-lede">Six bugs guard the dungeon. Choose the test input most likely to expose each one, defeat the defect, and keep your test engineer alive.</p>
+        <div class="mode-stat-row"><span>6 encounters</span><span>4 health</span><span>6 test cards</span></div>
+        <p class="mode-note">No coding or real vulnerabilities—just safe test-design practice.</p>
+        <button class="button button-primary" id="dungeon-start" type="button">Enter the dungeon <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section class="screen dungeon-game-screen" id="dungeon-game-screen" aria-labelledby="dungeon-game-title" hidden>
+      <div class="dungeon-game">
+        <div class="mode-game-heading">
+          <button class="text-button" id="dungeon-quit" type="button">← EXIT DUNGEON</button>
+          <p class="eyebrow dungeon-eyebrow">TEST ENGINEER · LEVEL 1</p>
+          <h1 id="dungeon-game-title" tabindex="-1">Choose your test attack.</h1>
+        </div>
+        <div class="dungeon-hud">
+          <div><span>ROOM</span><strong id="dungeon-room-count">1 / 6</strong></div>
+          <div><span>HEALTH</span><strong id="dungeon-health">♥ ♥ ♥ ♥</strong></div>
+          <div><span>SCORE</span><strong id="dungeon-score">0</strong></div>
+        </div>
+        <div class="dungeon-progress" id="dungeon-progress" aria-label="Dungeon progress"></div>
+        <section class="dungeon-encounter" aria-labelledby="dungeon-enemy">
+          <p class="eyebrow">DEFECT DETECTED</p>
+          <h2 id="dungeon-enemy">Enemy</h2>
+          <p class="dungeon-issue" id="dungeon-issue"></p>
+          <p class="dungeon-prompt">Choose a test case card to expose this defect:</p>
+          <div class="dungeon-cards" id="dungeon-cards"></div>
+          <div class="dungeon-feedback" id="dungeon-feedback" role="status" aria-live="polite" hidden>
+            <strong id="dungeon-feedback-title"></strong>
+            <p id="dungeon-explanation"></p>
+            <button class="button button-primary button-small" id="dungeon-next" type="button">Next room →</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen dungeon-results-screen" id="dungeon-results-screen" aria-labelledby="dungeon-results-title" hidden>
+      <div class="mode-results-card dungeon-result-card">
+        <p class="eyebrow dungeon-eyebrow">DUNGEON REPORT</p>
+        <div class="final-emblem" aria-hidden="true">⚔</div>
+        <h1 id="dungeon-results-title" tabindex="-1">The test run<br><em>is complete.</em></h1>
+        <p class="mode-results-message" id="dungeon-results-message"></p>
+        <div class="mode-results-grid">
+          <div><span>BUGS DEFEATED</span><strong id="dungeon-final-cleared">0 / 6</strong></div>
+          <div><span>HEALTH LEFT</span><strong id="dungeon-final-health">0</strong></div>
+          <div><span>TEST SCORE</span><strong id="dungeon-final-score">0</strong></div>
+        </div>
+        <div class="mode-results-actions">
+          <button class="button button-primary" id="dungeon-replay" type="button">Try again <span aria-hidden="true">↻</span></button>
+          <button class="button button-quiet" id="dungeon-results-home" type="button">Game select</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen pipeline-intro-screen" id="pipeline-intro-screen" aria-labelledby="pipeline-intro-title" hidden>
+      <div class="mode-intro-card">
+        <button class="text-button mode-back" id="pipeline-back" type="button">← GAME SELECT</button>
+        <p class="eyebrow pipeline-eyebrow">RELEASE ENGINEERING</p>
+        <h1 id="pipeline-intro-title" tabindex="-1">Pipeline<br><em>Panic.</em></h1>
+        <p class="mode-intro-lede">Commits are flowing to production. Place up to three defenses at pipeline stages, then launch each wave and see whether your checks catch the incoming defects.</p>
+        <div class="pipeline-defense-preview" id="pipeline-defense-preview"></div>
+        <p class="mode-note">Three waves · Five stages · Defend the release before system health runs out.</p>
+        <button class="button button-primary" id="pipeline-start" type="button">Open the pipeline <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section class="screen pipeline-game-screen" id="pipeline-game-screen" aria-labelledby="pipeline-game-title" hidden>
+      <div class="pipeline-game">
+        <div class="mode-game-heading">
+          <button class="text-button" id="pipeline-quit" type="button">← EXIT PIPELINE</button>
+          <p class="eyebrow pipeline-eyebrow">CI/CD TOWER DEFENSE</p>
+          <h1 id="pipeline-game-title" tabindex="-1">Protect the production deploy.</h1>
+        </div>
+        <div class="pipeline-hud">
+          <div><span>WAVE</span><strong id="pipeline-wave-count">1 / 3</strong></div>
+          <div><span>SYSTEM HEALTH</span><strong id="pipeline-health">♥ ♥ ♥ ♥ ♥</strong></div>
+          <div><span>THREATS STOPPED</span><strong id="pipeline-stopped">0</strong></div>
+          <div><span>SCORE</span><strong id="pipeline-score">0</strong></div>
+        </div>
+        <section class="pipeline-panel" aria-labelledby="pipeline-wave-title">
+          <div class="pipeline-wave-heading"><div><p class="eyebrow">INCOMING DEPLOY</p><h2 id="pipeline-wave-title">Warm-up deploy</h2></div><p id="pipeline-incoming"></p></div>
+          <p class="pipeline-instruction" id="pipeline-instruction">Select a defense, then place it on a stage. You can set up to three per wave.</p>
+          <div class="pipeline-defense-picker" id="pipeline-defense-picker"></div>
+          <div class="pipeline-track" id="pipeline-track" aria-label="Pipeline defense stages"></div>
+          <div class="pipeline-feedback" id="pipeline-feedback" role="status" aria-live="polite"></div>
+          <button class="button button-primary" id="pipeline-wave-start" type="button">Launch wave 1 <span aria-hidden="true">↗</span></button>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen pipeline-results-screen" id="pipeline-results-screen" aria-labelledby="pipeline-results-title" hidden>
+      <div class="mode-results-card pipeline-result-card">
+        <p class="eyebrow pipeline-eyebrow">DEPLOY REPORT</p>
+        <div class="final-emblem" aria-hidden="true">⇢</div>
+        <h1 id="pipeline-results-title" tabindex="-1">Release<br><em>decision.</em></h1>
+        <p class="mode-results-message" id="pipeline-results-message"></p>
+        <div class="mode-results-grid">
+          <div><span>WAVES CLEARED</span><strong id="pipeline-final-waves">0 / 3</strong></div>
+          <div><span>THREATS STOPPED</span><strong id="pipeline-final-stopped">0</strong></div>
+          <div><span>DEPLOY SCORE</span><strong id="pipeline-final-score">0</strong></div>
+        </div>
+        <div class="mode-results-actions">
+          <button class="button button-primary" id="pipeline-replay" type="button">Run it again <span aria-hidden="true">↻</span></button>
+          <button class="button button-quiet" id="pipeline-results-home" type="button">Game select</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen word-screen" id="word-screen" aria-labelledby="word-title" hidden>
+      <div class="word-game">
+        <button class="text-button" id="word-quit" type="button">← GAME SELECT</button>
+        <div class="word-heading">
+          <div><p class="eyebrow word-eyebrow">ONE PUZZLE · EVERY UTC DAY</p><h1 id="word-title" tabindex="-1">Word Ladder<br><em>of Tech.</em></h1></div>
+          <div class="word-streak"><span>DAILY STREAK</span><strong id="word-streak">0 days</strong><small>Best: <span id="word-best-streak">0</span></small></div>
+        </div>
+        <div class="word-date-row"><span id="word-date"></span><span>6 guesses · 5 letters</span></div>
+        <p class="word-clue"><strong>CLUE</strong><span id="word-clue-text"></span></p>
+        <div class="word-board" id="word-board" role="group" aria-label="Six rows of five letter guesses"></div>
+        <p class="word-feedback" id="word-feedback" role="status" aria-live="polite"></p>
+        <form class="word-entry-form" id="word-form">
+          <label class="visually-hidden" for="word-input">Enter a five-letter technology word</label>
+          <input id="word-input" name="guess" type="text" minlength="5" maxlength="5" pattern="[A-Za-z]{5}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="word-input-help" required>
+          <button class="button button-primary" id="word-submit" type="submit">Submit guess</button>
+        </form>
+        <p class="word-input-help" id="word-input-help">Accepted words come from the built-in tech vocabulary list.</p>
+        <section class="word-result" id="word-result" aria-labelledby="word-result-title" hidden>
+          <h2 id="word-result-title">Today's result</h2>
+          <p id="word-result-summary"></p>
+          <div class="word-share-actions">
+            <button class="button button-primary button-small" id="word-copy" type="button">Copy share grid</button>
+          </div>
+          <label class="word-share-label" for="word-share-text" hidden id="word-share-label">Copy this result manually:</label>
+          <textarea id="word-share-text" readonly rows="8" hidden></textarea>
+          <p class="word-share-status" id="word-share-status" role="status" aria-live="polite"></p>
+        </section>
+        <p class="word-local-note">Your guesses and streak stay in this browser. The puzzle resets at 00:00 UTC; no account or tracking.</p>
+      </div>
+    </section>
+
+    <footer class="footer"><span>QA DETECTIVE ARCADE <span class="footer-separator">/</span> FIVE FREE PRACTICE GAMES</span><span>LOCAL PLAY · NO TRACKING · NO NETWORK REQUESTS</span></footer>
   </main>
 </body>
 </html>

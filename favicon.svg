@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#101a30"/>
+  <circle cx="27" cy="27" r="18" fill="#17233a" stroke="#ff9a79" stroke-width="5"/>
+  <path d="m40 40 14 14" fill="none" stroke="#ff9a79" stroke-linecap="round" stroke-width="7"/>
+  <text x="27" y="32" fill="#edf2fb" font-family="Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle">QA</text>
+</svg>

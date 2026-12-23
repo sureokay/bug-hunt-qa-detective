@@ -828,3 +828,212 @@ window.HALLUCINATION_ROUNDS = [
     explanation: "The premises support that whales are warm-blooded; they do not prove that every warm-blooded animal is a mammal. That reverses the implication."
   }
 ];
+
+window.DUNGEON_TEST_CARDS = [
+  { id: "empty-string", title: "Empty string", sample: '""', description: "Submit nothing at all." },
+  { id: "negative-number", title: "Negative number", sample: "-1", description: "Try a value below zero." },
+  { id: "null-value", title: "Null value", sample: "null", description: "Send an explicit missing value." },
+  { id: "max-boundary", title: "Boundary pair", sample: "N, then N + 1", description: "Test the limit and just beyond it." },
+  { id: "special-characters", title: "Special characters", sample: '<>&\'"', description: "Probe escaping and input handling." },
+  { id: "integer-overflow", title: "Max int + 1", sample: "2,147,483,648", description: "Overflow a signed 32-bit integer." }
+];
+
+window.DUNGEON_ROOMS = [
+  {
+    enemy: "Empty-String Slime",
+    issue: "A required project name is accepted even when it contains no characters.",
+    hint: "Try submitting the smallest possible text value.",
+    weakness: "empty-string",
+    explanation: "An empty string is different from a missing field. Submit \"\" to check whether required text is actually validated."
+  },
+  {
+    enemy: "Off-by-One Ogre",
+    issue: "A list has N items, but the code allows an index equal to N.",
+    hint: "Check the last valid position and the first invalid one.",
+    weakness: "max-boundary",
+    explanation: "For a zero-based list of N items, the last valid index is N - 1. Testing N and N + 1 exposes an inclusive upper-bound mistake."
+  },
+  {
+    enemy: "Null Wraith",
+    issue: "A missing API field crashes a profile summary instead of showing a fallback.",
+    hint: "The risky value is not an empty string or zero; it is absent.",
+    weakness: "null-value",
+    explanation: "Pass null to verify the app handles an explicitly missing value without dereferencing it or crashing."
+  },
+  {
+    enemy: "Negative-Number Troll",
+    issue: "A quantity control accepts values below zero.",
+    hint: "Try a number with the opposite sign from the allowed range.",
+    weakness: "negative-number",
+    explanation: "A value of -1 quickly reveals missing lower-bound validation on a quantity that should never be negative."
+  },
+  {
+    enemy: "Special-Character Mimic",
+    issue: "Search text containing markup characters is parsed as trusted content.",
+    hint: "Use characters that have special meaning in markup and attributes.",
+    weakness: "special-characters",
+    explanation: "The <, >, &, apostrophe, and quote characters probe escaping and input handling. Treat them as data, not markup."
+  },
+  {
+    enemy: "Integer-Overflow Dragon",
+    issue: "A signed 32-bit counter wraps when it exceeds its maximum.",
+    hint: "Test one greater than the largest signed 32-bit integer.",
+    weakness: "integer-overflow",
+    explanation: "2,147,483,648 is one greater than 2,147,483,647. It can expose overflow in systems using signed 32-bit integers."
+  }
+];
+
+window.PIPELINE_STAGES = ["Plan", "Commit", "Test", "Build", "Deploy"];
+
+window.PIPELINE_DEFENSES = [
+  { id: "linter", title: "Linter", symbol: "⌁", description: "Catches style and exposed-secret issues.", catches: ["style", "security"] },
+  { id: "unit-tests", title: "Unit tests", symbol: "✓", description: "Catch logic regressions and flaky checks.", catches: ["logic", "flaky"] },
+  { id: "code-review", title: "Code review", symbol: "◎", description: "Catches merge conflicts and unsafe changes.", catches: ["merge", "security"] },
+  { id: "perf-tests", title: "Perf tests", symbol: "↗", description: "Catch memory leaks and slow paths.", catches: ["memory", "logic"] }
+];
+
+window.PIPELINE_WAVES = [
+  {
+    name: "Warm-up deploy",
+    threats: [
+      { name: "Style regression", type: "style", symbol: "≋" },
+      { name: "Boundary bug", type: "logic", symbol: "!" },
+      { name: "Merge conflict", type: "merge", symbol: "⑂" },
+      { name: "Memory leak", type: "memory", symbol: "◉" },
+      { name: "Flaky test", type: "flaky", symbol: "⁕" }
+    ]
+  },
+  {
+    name: "Release candidate",
+    threats: [
+      { name: "Logic regression", type: "logic", symbol: "!" },
+      { name: "Exposed secret", type: "security", symbol: "⌑" },
+      { name: "Memory leak", type: "memory", symbol: "◉" },
+      { name: "Merge conflict", type: "merge", symbol: "⑂" },
+      { name: "Unsafe logging", type: "security", symbol: "⌑" }
+    ]
+  },
+  {
+    name: "Production push",
+    threats: [
+      { name: "Flaky test", type: "flaky", symbol: "⁕" },
+      { name: "Merge conflict", type: "merge", symbol: "⑂" },
+      { name: "Credential leak", type: "security", symbol: "⌑" },
+      { name: "Memory leak", type: "memory", symbol: "◉" },
+      { name: "Bad input validation", type: "logic", symbol: "!" }
+    ]
+  }
+];
+
+window.DAILY_TECH_WORDS = [
+  { word: "DEBUG", clue: "A common verb for finding and fixing software faults." },
+  { word: "FUZZY", clue: "Testing technique that feeds unexpected or semi-random data." },
+  { word: "QUERY", clue: "A request that asks a database for information." },
+  { word: "CACHE", clue: "A fast store for data that may be needed again soon." },
+  { word: "TOKEN", clue: "A unit of text, or a credential representing permission." },
+  { word: "MODEL", clue: "A trained system that makes predictions or generates output." },
+  { word: "BUILD", clue: "The packaged result produced by a software workflow." },
+  { word: "STACK", clue: "A collection of technologies, or a last-in-first-out structure." },
+  { word: "ERROR", clue: "A result that signals something went wrong." },
+  { word: "TESTS", clue: "Checks that provide evidence about software behavior." },
+  { word: "MERGE", clue: "Combine code changes from separate branches." },
+  { word: "ARRAY", clue: "An indexed collection of values." },
+  { word: "CLASS", clue: "A blueprint for creating objects in object-oriented code." },
+  { word: "SCOPE", clue: "The region where a variable or name can be accessed." },
+  { word: "INPUT", clue: "Data supplied to a program or function." },
+  { word: "EVENT", clue: "An occurrence that an application can respond to." },
+  { word: "LOGIC", clue: "Rules and conditions that determine a program's behavior." },
+  { word: "PATCH", clue: "A small update that fixes or changes software." },
+  { word: "LINUX", clue: "A family of operating systems built around an open-source kernel." },
+  { word: "REGEX", clue: "A pattern used to search or match text." },
+  { word: "ALERT", clue: "A notification that calls attention to a condition." },
+  { word: "AGENT", clue: "A software system that can take actions toward a task." },
+  { word: "QUEUE", clue: "A first-in, first-out collection." },
+  { word: "SHELL", clue: "A command-line interface for interacting with an operating system." },
+  { word: "TRACE", clue: "A record that helps follow a program's execution." },
+  { word: "PROXY", clue: "An intermediary that forwards requests between systems." },
+  { word: "SCALE", clue: "A system property describing how it handles increased load." },
+  { word: "PIXEL", clue: "The smallest addressable unit in a digital image." },
+  { word: "ROBOT", clue: "An automated machine—or a program that performs repetitive tasks." },
+  { word: "BATCH", clue: "A group of jobs processed together." },
+  { word: "AGILE", clue: "An iterative approach to software development." },
+  { word: "ALIAS", clue: "An alternate name for a command, symbol, or resource." },
+  { word: "ASCII", clue: "A character-encoding standard for basic English text." },
+  { word: "ASYNC", clue: "Short for asynchronous: work that can continue without blocking." },
+  { word: "AWAIT", clue: "A keyword that pauses an async function until a promise settles." },
+  { word: "BLOCK", clue: "A unit of data, code, or execution that can be grouped together." },
+  { word: "BRACE", clue: "A curly character used to group code or mark an object literal." },
+  { word: "BREAK", clue: "A statement that exits a loop or switch early." },
+  { word: "CABLE", clue: "A physical link that carries data between devices." },
+  { word: "CHART", clue: "A visual representation of data or a system's behavior." },
+  { word: "CHECK", clue: "A test or validation that confirms a condition." },
+  { word: "CLICK", clue: "A pointer action that activates an interface control." },
+  { word: "CLONE", clue: "A copy of a repository or object that can be worked on separately." },
+  { word: "COUNT", clue: "A numeric total, often used to verify expected results." },
+  { word: "CRAWL", clue: "Automatically explore pages or links to discover content." },
+  { word: "DELAY", clue: "A wait between an action and its response." },
+  { word: "DEPOT", clue: "A central storage location; in Git, a repository is sometimes called one." },
+  { word: "DIFFS", clue: "Line-by-line comparisons showing changes between versions." },
+  { word: "DRAFT", clue: "An unfinished version of a document, design, or change." },
+  { word: "EMBED", clue: "Place one resource or component inside another." },
+  { word: "ENTRY", clue: "A single item in a list, record, or collection." },
+  { word: "ENUMS", clue: "Named sets of constant values used to represent limited choices." },
+  { word: "EPOCH", clue: "A reference point used to measure time in computing." },
+  { word: "FAULT", clue: "A defect or abnormal condition that may cause a failure." },
+  { word: "FIELD", clue: "A named piece of data in a form, record, or object." },
+  { word: "FLOAT", clue: "A numeric type that can represent fractional values." },
+  { word: "FRAME", clue: "A unit of animation or a structured section of a web page." },
+  { word: "GRAPH", clue: "A structure of connected nodes and edges, or a visual chart." },
+  { word: "KAFKA", clue: "A distributed event-streaming platform used to process data feeds." },
+  { word: "LABEL", clue: "A text name that identifies a control, issue, or data item." },
+  { word: "LIMIT", clue: "A boundary on the amount, range, or rate of something." },
+  { word: "LOOPS", clue: "Control structures that repeat instructions." },
+  { word: "MEDIA", clue: "Images, audio, video, and other content handled by an application." },
+  { word: "NAMES", clue: "Identifiers used to refer to variables, functions, and resources." },
+  { word: "NODES", clue: "Individual points in a graph, network, or distributed system." },
+  { word: "ORDER", clue: "The sequence in which items are arranged or operations occur." },
+  { word: "PAGES", clue: "Individual documents or views in a website or application." },
+  { word: "PARSE", clue: "Analyze input and turn it into a structured representation." },
+  { word: "PHASE", clue: "One distinct stage in a process or software lifecycle." },
+  { word: "PLANS", clue: "Organized steps for delivering a feature or test strategy." },
+  { word: "PORTS", clue: "Numbered endpoints used by network services on a host." },
+  { word: "PRINT", clue: "Send text or output to a console, file, or printer." },
+  { word: "PROBE", clue: "A targeted check used to inspect a system's state or response." },
+  { word: "PROOF", clue: "Evidence that supports a claim or confirms a result." },
+  { word: "RANGE", clue: "A span of values with a lower and upper boundary." },
+  { word: "REACT", clue: "A popular JavaScript library for building user interfaces." },
+  { word: "RELAY", clue: "A service or component that passes messages between systems." },
+  { word: "RETRY", clue: "Attempt an operation again after it fails or times out." },
+  { word: "RULES", clue: "Conditions that determine what a system should allow or reject." },
+  { word: "SCANS", clue: "Automated inspections for defects, vulnerabilities, or dependencies." },
+  { word: "SCRUM", clue: "An agile framework that organizes work into short sprints." },
+  { word: "SHARE", clue: "Make a file, result, or resource available to someone else." },
+  { word: "SLACK", clue: "Room between a system's capacity and its current load or demand." },
+  { word: "SLICE", clue: "A selected portion of an array, string, or dataset." },
+  { word: "SOLID", clue: "A set of five principles for maintainable object-oriented design." },
+  { word: "SPLIT", clue: "Divide a string, dataset, or task into separate parts." },
+  { word: "STAGE", clue: "A named step in a build pipeline or release process." },
+  { word: "START", clue: "The point at which a process, service, or test begins." },
+  { word: "STATS", clue: "Measurements used to understand system behavior or performance." },
+  { word: "SWING", clue: "A Java library used to build graphical user interfaces." },
+  { word: "TALLY", clue: "Keep a running count of events or results." },
+  { word: "TASKS", clue: "Units of work scheduled for a person, process, or agent." },
+  { word: "TICKS", clue: "Small units of time or discrete steps in a simulation." },
+  { word: "TOOLS", clue: "Utilities that help build, test, inspect, or maintain software." },
+  { word: "TRACK", clue: "Monitor changes, work items, or system activity over time." },
+  { word: "TRIAL", clue: "A single attempt or run of a test or experiment." },
+  { word: "VALID", clue: "Conforming to expected rules, format, or constraints." },
+  { word: "VIDEO", clue: "Moving visual media commonly encoded as a stream of frames." },
+  { word: "VIEWS", clue: "Screens or representations of data presented to a user." },
+  { word: "WIRES", clue: "Connections between components in a circuit or system diagram." }
+];
+
+window.DAILY_TECH_GUESSES = [...new Set([
+  ...window.DAILY_TECH_WORDS.map((entry) => entry.word),
+  "ABOUT", "AFTER", "AGAIN", "ALARM", "AUDIO", "BASIC", "BRAIN", "CHART", "CLICK",
+  "CLOUD", "COUNT", "CRASH", "DRIVE", "EMAIL", "FETCH", "FILES", "FOCUS", "FRAME",
+  "GAMES", "GRAPH", "GUARD", "INDEX", "LAYER", "LEARN", "LINKS", "MAGIC", "MOUSE",
+  "NODES", "ORDER", "POWER", "PRINT", "RAISE", "RATES", "REACT", "READY", "ROUTE",
+  "RULES", "SCORE", "SHARE", "SHORT", "SKILL", "SOLID", "SPACE", "SPLIT", "STATE",
+  "STORE", "STYLE", "TABLE", "TIMER", "TYPES", "VALUE", "WATCH", "WRITE", "ZONES"
+])];
