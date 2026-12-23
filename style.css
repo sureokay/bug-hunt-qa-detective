@@ -59,6 +59,9 @@ h1 em { color: var(--orange-light); font-weight: 400; }
 .button-primary:hover { background: #ff8c69; }
 .button-primary span { padding-left: 18px; font-size: 15px; }
 .button-large { min-width: 220px; padding: 17px 19px; text-align: left; }
+.button-hunter { min-height: 46px; padding: 12px 15px; border-color: #667296; background: #202c47; color: #e7eaff; }
+.button-hunter:hover { border-color: #a7adf1; background: #293653; }
+.button-hunter span { padding-left: 9px; color: #c3baff; }
 .start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
 .how-to-link { padding: 10px 0; display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: #b7c3d3; font-size: 10px; font-weight: 700; cursor: pointer; }
 .how-to-link:hover { color: var(--yellow); }
@@ -247,6 +250,75 @@ h1 em { color: var(--orange-light); font-weight: 400; }
 .final-results-grid > div + div { border-left: 1px solid #ffffff19; }
 .final-results-grid span { display: block; margin-bottom: 6px; color: #8e9db3; font-size: 7px; font-weight: 800; letter-spacing: 1.2px; }
 .final-results-grid strong { font: 21px Georgia,serif; }
+
+/* Hallucination Hunter */
+.hunter-intro-screen, .hunter-game-screen, .hunter-results-screen { padding: 38px 18px 44px; }
+.hunter-intro, .hunter-game { width: min(100%, 850px); margin: 0 auto; }
+.hunter-back { margin-bottom: 28px; }
+.hunter-intro > .eyebrow { margin-bottom: 11px; }
+.hunter-intro h1, .hunter-results-card h1 { margin: 0; font: 400 clamp(42px, 6vw, 64px)/.98 Georgia,serif; letter-spacing: -1.5px; }
+.hunter-intro h1 em, .hunter-results-card h1 em { color: #b6aaff; }
+.hunter-lede { max-width: 620px; margin: 17px 0 24px; color: #b3bfd1; font-size: 13px; line-height: 1.8; }
+.hunter-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.hunter-feature-grid article { min-height: 128px; padding: 16px; border: 1px solid #34445d; background: #17233a; }
+.hunter-feature-grid article > span { display: block; margin-bottom: 9px; color: #c3baff; font-size: 20px; }
+.hunter-feature-grid article strong { font: 16px Georgia,serif; }
+.hunter-feature-grid article p { margin: 7px 0 0; color: #a4b1c5; font-size: 10px; line-height: 1.6; }
+.hunter-start-row { margin: 19px 0 27px; display: flex; align-items: center; gap: 17px; }
+.hunter-start-row p { max-width: 390px; margin: 0; color: #9eacc1; font-size: 9px; line-height: 1.6; }
+.hunter-leaderboard { padding: 17px 19px; border: 1px solid #34445d; background: #17233a; }
+.hunter-board-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.hunter-board-heading .eyebrow { margin: 0 0 5px; color: #b6aaff; font-size: 7px; }
+.hunter-board-heading h2 { margin: 0; font: 21px Georgia,serif; }
+.hunter-board-heading > span { color: #8d9bb2; font-size: 7px; font-weight: 800; letter-spacing: 1px; }
+.hunter-leaderboard ol { margin: 13px 0 8px; padding: 0; list-style: none; }
+.hunter-leaderboard li { min-height: 37px; padding: 8px 0; display: flex; align-items: center; gap: 12px; border-top: 1px solid #ffffff13; color: #c0cbda; font-size: 10px; }
+.hunter-board-rank { color: #b6aaff; font: 13px Georgia,serif; }
+.hunter-board-label { flex: 1; }
+.hunter-leaderboard li strong { color: #e9e5ff; font: 15px Georgia,serif; }
+.hunter-board-empty { color: #a4b1c5 !important; }
+.hunter-board-note { margin: 0; color: #8e9db3; font-size: 8px; line-height: 1.5; }
+.hunter-game-top { margin-bottom: 16px; display: flex; justify-content: space-between; align-items: end; gap: 18px; }
+.hunter-game-top .text-button { margin-bottom: 16px; }
+.hunter-game-top .eyebrow { margin: 0 0 6px; color: #b6aaff; font-size: 8px; }
+.hunter-game-top h1 { margin: 0; font: 400 clamp(28px, 4vw, 39px)/1.1 Georgia,serif; }
+.hunter-hud { display: flex; border: 1px solid #34445d; background: #17233a; }
+.hunter-hud > div { min-width: 74px; padding: 9px 11px; border-left: 1px solid #34445d; }
+.hunter-hud > div:first-child { border-left: 0; }
+.hunter-hud span { display: block; margin-bottom: 4px; color: #8f9db3; font-size: 7px; font-weight: 800; letter-spacing: 1px; }
+.hunter-hud strong { font: 18px Georgia,serif; }
+.hunter-hud .hunter-clock strong { color: #f5ca69; }
+.hunter-progress { height: 4px; margin-bottom: 16px; overflow: hidden; background: #263650; }
+.hunter-progress span { height: 100%; display: block; background: #a99cf0; transition: width .2s ease; }
+.hunter-question-card { padding: clamp(18px, 4vw, 31px); border: 1px solid #35445c; background: #17233a; box-shadow: 0 15px 40px #070d1d44; }
+.hunter-question-meta { display: flex; justify-content: space-between; gap: 10px; color: #a99cf0; font-size: 8px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+.hunter-question-meta span:last-child { color: #97a5bc; }
+.hunter-question-card h2 { max-width: 670px; margin: 15px 0 21px; font: 400 clamp(22px, 3.2vw, 31px)/1.25 Georgia,serif; }
+.hunter-answer-label { margin: 0 0 10px; color: #aab6c9; font-size: 8px; font-weight: 800; letter-spacing: 1.1px; }
+.hunter-answer-label span { margin-right: 5px; color: #b6aaff; }
+.hunter-claims { display: grid; gap: 8px; }
+.hunter-claim { width: 100%; padding: 12px 14px; display: flex; align-items: flex-start; gap: 13px; border: 1px solid #3a4a64; background: #1d2b44; color: #e1e7f0; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+.hunter-claim:hover:not(:disabled) { transform: translateX(3px); border-color: #b6aaff; background: #263452; }
+.hunter-claim-number { flex: 0 0 auto; color: #a99cf0; font: 14px Georgia,serif; }
+.hunter-claim-text { font-size: 11px; line-height: 1.6; }
+.hunter-claim.is-correct { border-color: #78e1be; background: #1b3a3b; }
+.hunter-claim.is-wrong { border-color: #ff8a75; background: #3a2938; }
+.hunter-claim:disabled { cursor: default; }
+.hunter-feedback { margin-top: 15px; padding: 13px 15px; border-left: 3px solid #78e1be; background: #111d32; }
+.hunter-feedback > strong { color: #9ce9d0; font: 16px Georgia,serif; }
+.hunter-feedback p { margin: 6px 0 2px; color: #c0cad8; font-size: 10px; line-height: 1.7; }
+.hunter-feedback .button-small { margin-top: 10px; }
+.hunter-safety-note { margin: 12px 0 0; color: #8d9ab0; font-size: 8px; text-align: center; }
+.hunter-results-screen { display: grid; place-items: center; }
+.hunter-results-card { width: min(100%, 590px); padding: 33px 38px 28px; border: 1px solid #394765; background: #17233a; text-align: center; box-shadow: 0 20px 60px #070d1d55; }
+.hunter-results-card > .eyebrow { margin-bottom: 12px; color: #b6aaff; }
+.hunter-results-message { margin: 14px 0 20px; color: #aebbd0; font-size: 11px; line-height: 1.7; }
+.hunter-results-grid { padding: 14px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #ffffff19; border-bottom: 1px solid #ffffff19; }
+.hunter-results-grid > div + div { border-left: 1px solid #ffffff19; }
+.hunter-results-grid span { display: block; margin-bottom: 6px; color: #9caac0; font-size: 7px; font-weight: 800; letter-spacing: 1px; }
+.hunter-results-grid strong { font: 21px Georgia,serif; }
+.hunter-save-status { min-height: 14px; margin: 10px 0 0; color: #aebbd0; font-size: 9px; }
+.hunter-results-actions { margin-top: 13px; display: flex; justify-content: center; align-items: center; gap: 19px; }
 .reset-status { min-height: 14px; margin: 9px 0 0; color: var(--mint); font-size: 9px; }
 .final-actions { margin-top: 13px; display: flex; justify-content: center; align-items: center; gap: 18px; }
 .final-actions .button-primary { padding: 12px 15px; }
@@ -537,6 +609,7 @@ h1 em { color: var(--orange-light); font-weight: 400; }
 @media (max-width: 820px) {
   .shell { padding: 0 25px; }
   .start-screen { padding-right: 2%; padding-left: 2%; gap: 35px; }
+  .hunter-game-top { align-items: flex-start; flex-direction: column; }
   .investigation-layout { grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; }
   .inspector { padding: 15px 12px; }
   .cart-layout { gap: 13px; }
@@ -557,6 +630,19 @@ h1 em { color: var(--orange-light); font-weight: 400; }
   .how-to-card { min-height: 0; padding: 14px; }
   .how-to-actions { flex-wrap: wrap; }
   .start-actions { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .hunter-feature-grid { grid-template-columns: 1fr; gap: 8px; }
+  .hunter-feature-grid article { min-height: 0; padding: 12px; }
+  .hunter-feature-grid article > span { margin-bottom: 5px; }
+  .hunter-start-row { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .hunter-hud { width: 100%; }
+  .hunter-hud > div { min-width: 0; flex: 1; padding: 8px 7px; }
+  .hunter-hud strong { font-size: 16px; }
+  .hunter-intro-screen, .hunter-game-screen, .hunter-results-screen { padding: 29px 2% 32px; }
+  .hunter-results-card { padding: 28px 17px 22px; }
+  .hunter-results-grid strong { font-size: 17px; }
+  .hunter-results-grid span { font-size: 6px; letter-spacing: .7px; }
+  .hunter-results-actions { flex-wrap: wrap; gap: 8px 15px; }
+  .hunter-board-heading { align-items: flex-start; flex-direction: column; }
   .how-to-link { padding: 7px 0; }
   .level-grid { grid-template-columns: 1fr; gap: 12px; }
   .level-card { min-height: 170px; }

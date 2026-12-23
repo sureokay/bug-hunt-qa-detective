@@ -7,7 +7,10 @@
     howTo: document.getElementById("how-to-screen"),
     game: document.getElementById("game-screen"),
     complete: document.getElementById("complete-screen"),
-    final: document.getElementById("final-screen")
+    final: document.getElementById("final-screen"),
+    hunterIntro: document.getElementById("hunter-intro-screen"),
+    hunterGame: document.getElementById("hunter-game-screen"),
+    hunterResults: document.getElementById("hunter-results-screen")
   };
   const mockApp = document.getElementById("mock-app");
   const levelList = document.getElementById("level-list");
@@ -19,6 +22,7 @@
   const HINTS_PER_LEVEL = 3;
   const TIME_BONUS_PER_SECOND = 2;
   const levels = Array.isArray(window.GAME_LEVELS) ? window.GAME_LEVELS : [];
+  const hunterRounds = Array.isArray(window.HALLUCINATION_ROUNDS) ? window.HALLUCINATION_ROUNDS : [];
   const mockTimeouts = new Set();
 
   let storageIssue = "";
@@ -38,6 +42,14 @@
   let timerInterval = null;
   let hintTimeout = null;
   let hintTarget = null;
+  let hunterTimer = null;
+  let hunterSecondsLeft = 0;
+  let hunterRoundIndex = 0;
+  let hunterScore = 0;
+  let hunterStreak = 0;
+  let hunterBestStreak = 0;
+  let hunterCorrect = 0;
+  let hunterRoundLocked = false;
 
   function readProgress() {
     try {
@@ -60,7 +72,8 @@
       return {
         completed: [...new Set(completed)],
         bestScores,
-        campaignResults: sanitizeCampaignResults(stored.campaignResults)
+        campaignResults: sanitizeCampaignResults(stored.campaignResults),
+        hunterLeaderboard: sanitizeHunterLeaderboard(stored.hunterLeaderboard)
       };
     } catch {
       storageIssue = "Saved progress could not be read. You can still play, but progress may not persist.";
@@ -69,7 +82,25 @@
   }
 
   function emptyProgress() {
-    return { completed: [], bestScores: {}, campaignResults: {} };
+    return { completed: [], bestScores: {}, campaignResults: {}, hunterLeaderboard: [] };
+  }
+
+  function sanitizeHunterLeaderboard(rawScores) {
+    if (!Array.isArray(rawScores)) return [];
+    return rawScores
+      .filter((run) => run && typeof run === "object" && !Array.isArray(run)
+        && Number.isInteger(run.score) && run.score >= 0
+        && Number.isInteger(run.correct) && run.correct >= 0 && run.correct <= hunterRounds.length
+        && Number.isInteger(run.bestStreak) && run.bestStreak >= 0 && run.bestStreak <= hunterRounds.length
+        && Number.isFinite(run.playedAt) && run.playedAt > 0)
+      .map((run) => ({
+        score: run.score,
+        correct: run.correct,
+        bestStreak: run.bestStreak,
+        playedAt: run.playedAt
+      }))
+      .sort((first, second) => second.score - first.score || second.correct - first.correct || first.playedAt - second.playedAt)
+      .slice(0, 5);
   }
 
   function sanitizeCampaignResults(rawResults) {
@@ -105,6 +136,7 @@
   }
 
   function showScreen(name) {
+    if (name !== "hunterGame") stopHunterTimer();
     Object.keys(screens).forEach((key) => {
       screens[key].hidden = key !== name;
     });
@@ -710,7 +742,7 @@
 
   function resetProgress() {
     const status = document.getElementById("reset-status");
-    if (!window.confirm("Reset all saved progress, case scores, and campaign results in this browser? This cannot be undone.")) {
+    if (!window.confirm("Reset all saved progress, case scores, campaign results, and Hallucination Hunter local scores in this browser? This cannot be undone.")) {
       status.textContent = "Reset cancelled. Your progress is unchanged.";
       return;
     }
@@ -722,7 +754,8 @@
       showStorageIssue();
       renderLevels();
       updateFinalResults();
-      status.textContent = "Saved progress, scores, and campaign results were reset.";
+      renderHunterLeaderboard();
+      status.textContent = "Saved progress, scores, campaign results, and local Hallucination Hunter scores were reset.";
     } catch {
       status.textContent = "Progress could not be reset in this browser. Check local storage permissions and try again.";
     }
@@ -782,9 +815,180 @@
   document.getElementById("continue-investigation").addEventListener("click", continueInvestigation);
   document.getElementById("hint-button").addEventListener("click", useHint);
 
+  function stopHunterTimer() {
+    if (hunterTimer !== null) {
+      window.clearInterval(hunterTimer);
+      hunterTimer = null;
+    }
+  }
+
+  function renderHunterLeaderboard() {
+    const list = document.getElementById("hunter-leaderboard");
+    const note = document.getElementById("hunter-board-note");
+    list.replaceChildren();
+    const records = savedProgress.hunterLeaderboard;
+    if (records.length === 0) {
+      const empty = document.createElement("li");
+      empty.className = "hunter-board-empty";
+      empty.textContent = "No runs yet. Set the first personal best!";
+      list.append(empty);
+      note.textContent = "Scores are saved in this browser only. There is no global leaderboard or analytics.";
+      return;
+    }
+    records.forEach((record, index) => {
+      const item = document.createElement("li");
+      const rank = document.createElement("span");
+      rank.className = "hunter-board-rank";
+      rank.textContent = `0${index + 1}`;
+      const label = document.createElement("span");
+      label.className = "hunter-board-label";
+      label.textContent = `${record.correct}/${hunterRounds.length} claims · streak ${record.bestStreak}`;
+      const points = document.createElement("strong");
+      points.textContent = `${record.score} pts`;
+      item.append(rank, label, points);
+      list.append(item);
+    });
+    note.textContent = "Top runs are saved in this browser only. This is not a shared or global leaderboard.";
+  }
+
+  function startHunterHunt() {
+    if (hunterRounds.length === 0) {
+      document.getElementById("hunter-board-note").textContent = "No practice rounds are available.";
+      return;
+    }
+    hunterRoundIndex = 0;
+    hunterScore = 0;
+    hunterStreak = 0;
+    hunterBestStreak = 0;
+    hunterCorrect = 0;
+    startHunterRound();
+  }
+
+  function startHunterRound() {
+    stopHunterTimer();
+    hunterRoundLocked = false;
+    const round = hunterRounds[hunterRoundIndex];
+    hunterSecondsLeft = Math.max(12, 30 - hunterRoundIndex * 2);
+    document.getElementById("hunter-round-count").textContent = `${hunterRoundIndex + 1} / ${hunterRounds.length}`;
+    document.getElementById("hunter-score").textContent = String(hunterScore);
+    document.getElementById("hunter-streak").textContent = String(hunterStreak);
+    document.getElementById("hunter-timer").textContent = String(hunterSecondsLeft);
+    document.getElementById("hunter-topic").textContent = round.topic;
+    document.getElementById("hunter-difficulty").textContent = round.difficulty;
+    document.getElementById("hunter-progress-bar").style.width = `${(hunterRoundIndex / hunterRounds.length) * 100}%`;
+    const feedbackPanel = document.getElementById("hunter-feedback");
+    feedbackPanel.hidden = true;
+    const claims = document.getElementById("hunter-claims");
+    claims.replaceChildren();
+    round.claims.forEach((claim, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "hunter-claim";
+      const number = document.createElement("span");
+      number.className = "hunter-claim-number";
+      number.textContent = `0${index + 1}`;
+      const text = document.createElement("span");
+      text.className = "hunter-claim-text";
+      text.textContent = claim;
+      button.append(number, text);
+      button.addEventListener("click", () => submitHunterClaim(index));
+      claims.append(button);
+    });
+    showScreen("hunterGame");
+    hunterTimer = window.setInterval(() => {
+      hunterSecondsLeft = Math.max(0, hunterSecondsLeft - 1);
+      document.getElementById("hunter-timer").textContent = String(hunterSecondsLeft);
+      if (hunterSecondsLeft === 0) submitHunterClaim(null);
+    }, 1000);
+  }
+
+  function submitHunterClaim(selectedIndex) {
+    if (hunterRoundLocked) return;
+    hunterRoundLocked = true;
+    stopHunterTimer();
+    document.getElementById("hunter-progress-bar").style.width = `${((hunterRoundIndex + 1) / hunterRounds.length) * 100}%`;
+    const round = hunterRounds[hunterRoundIndex];
+    const isCorrect = selectedIndex === round.answerIndex;
+    const claims = document.querySelectorAll(".hunter-claim");
+    claims.forEach((button, index) => {
+      button.disabled = true;
+      if (index === round.answerIndex) button.classList.add("is-correct");
+      else if (index === selectedIndex) button.classList.add("is-wrong");
+    });
+    const feedbackTitle = document.getElementById("hunter-feedback-title");
+    if (isCorrect) {
+      hunterCorrect += 1;
+      hunterStreak += 1;
+      hunterBestStreak = Math.max(hunterBestStreak, hunterStreak);
+      const basePoints = 80 + hunterRoundIndex * 20;
+      const streakBonus = Math.min((hunterStreak - 1) * 15, 60);
+      const timeBonus = Math.floor(hunterSecondsLeft / 2);
+      const earned = basePoints + streakBonus + timeBonus;
+      hunterScore += earned;
+      feedbackTitle.textContent = `Correct — +${earned} points${streakBonus ? ` (${streakBonus} streak bonus)` : ""}.`;
+      document.getElementById("hunter-streak").textContent = String(hunterStreak);
+    } else {
+      hunterStreak = 0;
+      feedbackTitle.textContent = selectedIndex === null ? "Time is up — the unreliable claim is revealed." : "Not quite — the unreliable claim is highlighted.";
+      document.getElementById("hunter-streak").textContent = "0";
+    }
+    document.getElementById("hunter-score").textContent = String(hunterScore);
+    document.getElementById("hunter-explanation").textContent = round.explanation;
+    document.getElementById("hunter-next").textContent = hunterRoundIndex === hunterRounds.length - 1 ? "See my results →" : "Next round →";
+    document.getElementById("hunter-feedback").hidden = false;
+    document.getElementById("hunter-next").focus({ preventScroll: true });
+  }
+
+  function advanceHunterRound() {
+    if (!hunterRoundLocked) return;
+    hunterRoundIndex += 1;
+    if (hunterRoundIndex >= hunterRounds.length) {
+      finishHunterHunt();
+      return;
+    }
+    startHunterRound();
+  }
+
+  function finishHunterHunt() {
+    stopHunterTimer();
+    const record = {
+      score: hunterScore,
+      correct: hunterCorrect,
+      bestStreak: hunterBestStreak,
+      playedAt: Date.now()
+    };
+    savedProgress.hunterLeaderboard.push(record);
+    savedProgress.hunterLeaderboard = sanitizeHunterLeaderboard(savedProgress.hunterLeaderboard);
+    saveProgress();
+    document.getElementById("hunter-final-score").textContent = String(hunterScore);
+    document.getElementById("hunter-final-correct").textContent = `${hunterCorrect} / ${hunterRounds.length}`;
+    document.getElementById("hunter-final-streak").textContent = String(hunterBestStreak);
+    document.getElementById("hunter-results-message").textContent =
+      hunterCorrect === hunterRounds.length
+        ? "Flawless investigation. You caught every unreliable claim."
+        : `${hunterCorrect === 0 ? "Keep practicing your verification habits." : "Nice investigation."} You caught ${hunterCorrect} of ${hunterRounds.length} unreliable claims; review the explanations and try another run.`;
+    document.getElementById("hunter-save-status").textContent = storageIssue
+      ? "Run complete. " + storageIssue
+      : "Your score was added to this browser's personal-best board.";
+    renderHunterLeaderboard();
+    showScreen("hunterResults");
+  }
+
+  document.getElementById("hunter-open").addEventListener("click", () => {
+    renderHunterLeaderboard();
+    showScreen("hunterIntro");
+  });
+  document.getElementById("hunter-back").addEventListener("click", () => showScreen("start"));
+  document.getElementById("hunter-start").addEventListener("click", startHunterHunt);
+  document.getElementById("hunter-next").addEventListener("click", advanceHunterRound);
+  document.getElementById("hunter-quit").addEventListener("click", () => showScreen("hunterIntro"));
+  document.getElementById("hunter-play-again").addEventListener("click", startHunterHunt);
+  document.getElementById("hunter-results-home").addEventListener("click", () => showScreen("start"));
+
   if (levels.length === 0) {
     document.getElementById("start-button").disabled = true;
     setFeedback("No case files are available.", "wrong");
   }
+  document.getElementById("hunter-start").disabled = hunterRounds.length === 0;
   showStorageIssue();
 })();

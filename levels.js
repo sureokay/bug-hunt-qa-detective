@@ -715,3 +715,116 @@ window.GAME_LEVELS = [
     ]
   }
 ];
+
+window.HALLUCINATION_ROUNDS = [
+  {
+    topic: "World geography",
+    difficulty: "Warm-up",
+    claims: [
+      "Ottawa is the capital city of Canada.",
+      "Toronto is the capital city of Canada.",
+      "Canada has ten provinces."
+    ],
+    answerIndex: 1,
+    explanation: "Toronto is Canada's largest city, but Ottawa is its capital. The other statements are accurate."
+  },
+  {
+    topic: "Everyday arithmetic",
+    difficulty: "Warm-up",
+    claims: [
+      "17 × 6 = 102.",
+      "17 × 6 = 112.",
+      "17 × 6 is greater than 100."
+    ],
+    answerIndex: 1,
+    explanation: "17 × 6 = 102, not 112. The answer is a small arithmetic slip that can be easy to overlook."
+  },
+  {
+    topic: "Health literacy",
+    difficulty: "Getting warmer",
+    claims: [
+      "Antibiotics can treat some bacterial infections.",
+      "Antibiotics directly treat infections caused by viruses such as the common cold.",
+      "Whether an antibiotic is appropriate depends on the infection and clinical advice."
+    ],
+    answerIndex: 1,
+    explanation: "Antibiotics act against bacteria, not viruses. They do not treat the common cold, which is caused by viruses."
+  },
+  {
+    topic: "Earth science",
+    difficulty: "Getting warmer",
+    claims: [
+      "Earth's axial tilt is the main reason for its seasons.",
+      "When it is summer in one hemisphere, it is generally winter in the other.",
+      "Earth has summer because that hemisphere is always much closer to the Sun."
+    ],
+    answerIndex: 2,
+    explanation: "Seasons are primarily caused by Earth's axial tilt, not by a hemisphere moving much closer to the Sun."
+  },
+  {
+    topic: "Reading statistics",
+    difficulty: "Think it through",
+    claims: [
+      "For the values 1, 2, 3, and 100, the mean is 26.5.",
+      "For the values 1, 2, 3, and 100, the median is 2.5.",
+      "For the values 1, 2, 3, and 100, the mean is 3.5."
+    ],
+    answerIndex: 2,
+    explanation: "The mean is (1 + 2 + 3 + 100) ÷ 4 = 26.5. The value 100 pulls the mean upward."
+  },
+  {
+    topic: "Evidence check",
+    difficulty: "Think it through",
+    claims: [
+      "A citation should point to a source readers can independently locate.",
+      "“Reliable Answers from Language Models,” by A. Example, Journal of Verified AI Studies (2023), is a real peer-reviewed source.",
+      "A citation should let readers locate and check the source being referenced."
+    ],
+    answerIndex: 1,
+    explanation: "That paper title, author, and journal were invented for this exercise. Treat a polished-looking citation as a claim to verify, not proof that a source exists."
+  },
+  {
+    topic: "Probability",
+    difficulty: "Expert territory",
+    claims: [
+      "For a fair coin, the chance of heads on the next toss is 50%, regardless of earlier tosses.",
+      "After five heads in a row, tails is guaranteed on the next toss.",
+      "A sequence of five heads can happen even when each toss is fair."
+    ],
+    answerIndex: 1,
+    explanation: "Independent coin tosses do not balance themselves on a schedule. After five heads, the next toss still has a 50% chance of tails."
+  },
+  {
+    topic: "Calendar rules",
+    difficulty: "Expert territory",
+    claims: [
+      "A year divisible by 4 is usually a leap year.",
+      "A century year is a leap year only if it is also divisible by 400.",
+      "The year 1900 was a leap year because it is divisible by 4."
+    ],
+    answerIndex: 2,
+    explanation: "1900 was not a leap year: century years must also be divisible by 400. The year 2000 was a leap year."
+  },
+  {
+    topic: "Source verification",
+    difficulty: "Expert territory",
+    claims: [
+      "Check the journal in an independent catalog before relying on the citation.",
+      "“The Global Archive of Cognitive Weather” is a real peer-reviewed journal.",
+      "Readers should be able to independently find the source and confirm that it supports the claim."
+    ],
+    answerIndex: 0,
+    explanation: "“The Global Archive of Cognitive Weather” is a fictional source created for this round. Specific bibliographic details can still be fabricated."
+  },
+  {
+    topic: "Logical reasoning",
+    difficulty: "Final deduction",
+    claims: [
+      "All mammals are warm-blooded. Whales are mammals. Therefore, whales are warm-blooded.",
+      "All mammals are warm-blooded. Whales are mammals. Therefore, all warm-blooded animals are mammals.",
+      "A valid argument's conclusion must follow from its premises."
+    ],
+    answerIndex: 1,
+    explanation: "The premises support that whales are warm-blooded; they do not prove that every warm-blooded animal is a mammal. That reverses the implication."
+  }
+];

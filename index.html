@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a30">
-  <meta name="description" content="A hands-on QA detective game. Test mock apps, find defects, and build your bug-hunting skills.">
+  <meta name="description" content="Two browser-based practice games: hunt defects in mock apps and spot unreliable claims in sample AI answers.">
   <link rel="icon" href="data:,">
-  <title>Bug Hunt: The QA Detective</title>
+  <title>QA Detective Arcade: Bug Hunt &amp; Hallucination Hunter</title>
   <link rel="stylesheet" href="style.css">
   <script src="levels.js" defer></script>
   <script src="game.js" defer></script>
@@ -14,9 +14,9 @@
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="#" id="brand-home" aria-label="Bug Hunt home">
-        <span class="brand-mark" aria-hidden="true">B<span>!</span></span>
-        <span>BUG HUNT <small>QA DETECTIVE</small></span>
+      <a class="brand" href="#" id="brand-home" aria-label="QA Detective Arcade home">
+        <span class="brand-mark" aria-hidden="true">Q<span>!</span></span>
+        <span>QA DETECTIVE <small>BUG HUNT · HALLUCINATION HUNTER</small></span>
       </a>
       <span class="edition">FIELD NOTES · VOL. 01</span>
     </header>
@@ -25,14 +25,15 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT CASE IS OPEN</p>
         <h1 id="start-title" tabindex="-1">Good software<br>doesn’t happen <em>by accident.</em></h1>
-        <p class="hero-description">Step into the QA lab. Test everyday apps, spot what others miss, and make every click count.</p>
+        <p class="hero-description">Step into the QA lab. Test everyday apps, challenge suspicious AI answers, and make every observation count.</p>
         <div class="start-actions">
           <button class="button button-primary button-large" id="start-button" type="button">
-            Open the case file <span aria-hidden="true">↗</span>
+            Bug Hunt: open a case <span aria-hidden="true">↗</span>
           </button>
+          <button class="button button-hunter" id="hunter-open" type="button">Hallucination Hunter <span aria-hidden="true">✦</span></button>
           <button class="how-to-link" id="how-to-button" type="button"><span aria-hidden="true">?</span> How to play</button>
         </div>
-        <p class="micro-copy">8 cases · No downloads · Just your instincts</p>
+        <p class="micro-copy">2 games · 8 QA cases · 10 AI-literacy rounds · No downloads</p>
         <p class="storage-note" id="storage-note" role="status" hidden></p>
       </div>
       <aside class="case-preview" aria-label="Case preview">
@@ -73,10 +74,11 @@
         <p>Think like a tester: explore first, report clearly, and learn from every case.</p>
       </div>
       <div class="how-to-grid">
-        <article class="how-to-card"><span class="how-to-number">01</span><h2>Investigate</h2><p>Choose a case and interact with its mock app. Try the controls, compare the details, and check what happens after actions.</p></article>
+        <article class="how-to-card"><span class="how-to-number">01</span><h2>Choose a game</h2><p>Play Bug Hunt to investigate mock apps, or Hallucination Hunter to inspect sample AI answers. Both work right in your browser.</p></article>
         <article class="how-to-card"><span class="how-to-number">02</span><h2>Flag a bug</h2><p>Switch to Flag mode, then select the suspicious element. Correct flags open a report; incorrect flags cost points.</p></article>
         <article class="how-to-card"><span class="how-to-number">03</span><h2>Write the report</h2><p>Match the bug’s severity and category for full points. A title plus reproduction steps earns a small bonus. You may skip a report for fewer points.</p></article>
         <article class="how-to-card"><span class="how-to-number">04</span><h2>Use your toolkit</h2><p>Each case gives you three hints; each costs 50 points. Timed runs are optional and award 2 points per second remaining.</p></article>
+        <article class="how-to-card"><span class="how-to-number">05</span><h2>Hunt AI mistakes</h2><p>In Hallucination Hunter, select the unreliable claim before time runs out. Correct answers build streak bonuses; explanations reveal why the claim fails.</p></article>
       </div>
       <p class="how-to-sandbox"><span aria-hidden="true">⌑</span> These are simulations only. No payments, profile edits, or API requests leave your browser.</p>
       <div class="how-to-actions">
@@ -232,7 +234,76 @@
       </div>
     </section>
 
-    <footer class="footer"><span>BUG HUNT <span class="footer-separator">/</span> BUILT FOR CURIOUS MINDS</span><span>ALL CASES ARE SIMULATED · NO DATA LEAVES YOUR BROWSER</span></footer>
+    <section class="screen hunter-intro-screen" id="hunter-intro-screen" aria-labelledby="hunter-intro-title" hidden>
+      <div class="hunter-intro">
+        <button class="text-button hunter-back" id="hunter-back" type="button">← GAME SELECT</button>
+        <p class="eyebrow">AI LITERACY FIELD TEST</p>
+        <h1 id="hunter-intro-title" tabindex="-1">Hallucination<br><em>Hunter.</em></h1>
+        <p class="hunter-lede">Can you catch the confident mistake? Read each sample AI answer and select the one unreliable claim before the clock runs out.</p>
+        <div class="hunter-feature-grid">
+          <article><span aria-hidden="true">⌁</span><strong>10 curated rounds</strong><p>Facts, reasoning, statistics, and citations get trickier as you go.</p></article>
+          <article><span aria-hidden="true">◷</span><strong>Beat the clock</strong><p>Each round is timed. Move quickly, but check the answer carefully.</p></article>
+          <article><span aria-hidden="true">↗</span><strong>Build a streak</strong><p>Correct answers earn points; consecutive catches add a streak bonus.</p></article>
+        </div>
+        <div class="hunter-start-row">
+          <button class="button button-primary" id="hunter-start" type="button">Start the hunt <span aria-hidden="true">↗</span></button>
+          <p>These are curated, fixed practice snippets—not live AI output. No answer is sent anywhere.</p>
+        </div>
+        <section class="hunter-leaderboard" aria-labelledby="hunter-board-title">
+          <div class="hunter-board-heading"><div><p class="eyebrow">ON THIS DEVICE ONLY</p><h2 id="hunter-board-title">Personal best runs</h2></div><span>LOCAL LEADERBOARD</span></div>
+          <ol id="hunter-leaderboard"></ol>
+          <p class="hunter-board-note" id="hunter-board-note">Scores are saved in this browser only. There is no global leaderboard or analytics.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen hunter-game-screen" id="hunter-game-screen" aria-labelledby="hunter-game-title" hidden>
+      <div class="hunter-game">
+        <div class="hunter-game-top">
+          <div><button class="text-button" id="hunter-quit" type="button">← EXIT HUNT</button><p class="eyebrow">HALLUCINATION HUNTER</p><h1 id="hunter-game-title" tabindex="-1">Find the unreliable claim.</h1></div>
+          <div class="hunter-hud" aria-label="Round statistics">
+            <div><span>ROUND</span><strong id="hunter-round-count">1 / 10</strong></div>
+            <div><span>SCORE</span><strong id="hunter-score">0</strong></div>
+            <div><span>STREAK</span><strong id="hunter-streak">0</strong></div>
+            <div class="hunter-clock" role="timer" aria-label="Time remaining" aria-live="off"><span>TIME</span><strong id="hunter-timer">30</strong></div>
+          </div>
+        </div>
+        <div class="hunter-progress" aria-hidden="true"><span id="hunter-progress-bar"></span></div>
+        <section class="hunter-question-card" aria-labelledby="hunter-question-title">
+          <div class="hunter-question-meta"><span id="hunter-topic">TOPIC</span><span id="hunter-difficulty">ROUND DIFFICULTY</span></div>
+          <h2 id="hunter-question-title">One claim in this sample AI answer is unreliable. Which one?</h2>
+          <p class="hunter-answer-label"><span aria-hidden="true">✦</span> SAMPLE AI ANSWER · SELECT A CLAIM</p>
+          <div class="hunter-claims" id="hunter-claims"></div>
+          <div class="hunter-feedback" id="hunter-feedback" role="status" aria-live="polite" hidden>
+            <strong id="hunter-feedback-title"></strong>
+            <p id="hunter-explanation"></p>
+            <button class="button button-primary button-small" id="hunter-next" type="button">Next round <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+        <p class="hunter-safety-note">Practice exercise only · Verify important claims with trustworthy sources.</p>
+      </div>
+    </section>
+
+    <section class="screen hunter-results-screen" id="hunter-results-screen" aria-labelledby="hunter-results-title" hidden>
+      <div class="hunter-results-card">
+        <p class="eyebrow">HUNT COMPLETE</p>
+        <div class="final-emblem" aria-hidden="true">✦</div>
+        <h1 id="hunter-results-title" tabindex="-1">The trail<br><em>ends here.</em></h1>
+        <p class="hunter-results-message" id="hunter-results-message"></p>
+        <div class="hunter-results-grid">
+          <div><span>YOUR SCORE</span><strong id="hunter-final-score">0</strong></div>
+          <div><span>CLAIMS CAUGHT</span><strong id="hunter-final-correct">0 / 10</strong></div>
+          <div><span>BEST STREAK</span><strong id="hunter-final-streak">0</strong></div>
+        </div>
+        <p class="hunter-save-status" id="hunter-save-status" role="status" aria-live="polite"></p>
+        <div class="hunter-results-actions">
+          <button class="button button-primary" id="hunter-play-again" type="button">Play again <span aria-hidden="true">↻</span></button>
+          <button class="button button-quiet" id="hunter-results-home" type="button">Back to game select</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>QA DETECTIVE ARCADE <span class="footer-separator">/</span> BUILT FOR CURIOUS MINDS</span><span>LOCAL PRACTICE GAMES · NO DATA LEAVES YOUR BROWSER</span></footer>
   </main>
 </body>
 </html>
